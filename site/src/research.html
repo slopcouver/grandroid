@@ -1,0 +1,122 @@
+<div class="wrap notes">
+<h1>When a relative builds and looks after the technology</h1>
+<p class="lead">Research notes for GranDroid, a home projector made for one older person.</p>
+<p class="fine">Version 0.4, 29 December 2026. Working notes, not peer reviewed. The software and these notes were made with AI tools, directed by the author.</p>
+<nav class="box" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#summary">Summary</a></li><li><a href="#rq">Research questions</a></li><li><a href="#made">What was made</a></li><li><a href="#method">Approach</a></li><li><a href="#related">Related work</a></li><li><a href="#limits">Limits</a></li><li><a href="#ethics">Ethics and control</a></li><li><a href="#study">A possible first study</a></li><li><a href="#terms">Terms</a></li><li><a href="#refs">References</a></li><li><a href="#changes">What changed</a></li></ol></nav>
+
+<h2 id="summary">Summary</h2>
+<p>Older people are often asked to adapt to new technology. Here, a trusted relative adapts the technology to one person and keeps maintaining it, using AI coding tools, low-cost hardware and second-hand game controllers.</p>
+<p>The result is a working prototype: a projector with its own home screen, family photos, movement games, and a private link meant for remote updates. Most of it was built in about a week, and it has had only short use.</p>
+<p>It doesn’t show that the approach helps anyone. It gives us something to test two questions on: what a relative can keep going over time, and who decides what changes.</p>
+
+<h2 id="rq">Research questions</h2>
+<ol>
+<li><strong>Friction.</strong> How long does it take to get from “I noticed something” to “it’s better on the wall”? What slows it down on a closed system, and on an open one? Does going faster leave the older person less time to have a say?</li>
+<li><strong>Making.</strong> What can a relative build with AI tools, and how much time and money does upkeep take?</li>
+<li><strong>Control.</strong> Does it give the older person more say over their technology, or move control to the relative?</li>
+<li><strong>Lasting.</strong> What happens after the relative goes home? Is it still used a month or a year later?</li>
+<li><strong>Movement.</strong> How should games adapt to one person’s own range and pace?</li>
+<li><strong>Fairness.</strong> Could a seniors’ centre or library play the relative’s role for people who don’t have one?</li>
+<li><strong>Safety at home.</strong> Can a cheap, open device live safely on a home network for years, looked after from far away?</li>
+</ol>
+
+<h2 id="made">What was made</h2>
+<p>The <a href="/guide#built">guide</a> lists each part and how far it’s been tested, and what early use changed. In short: the home screen, controllers and photos work. All five games run, and a person has played three. AirPlay works in short sessions. Four projectors run the system. Looking after one from another city hasn’t been proven.</p>
+
+<h2 id="method">Approach</h2>
+<p>So far this is design work, and no study has begun. For a study, three traditions look useful:</p>
+<ul>
+<li><strong>Research through design</strong> treats making something as a way of producing knowledge, and offers ways to judge the contribution <a href="#r1">[1]</a>.</li>
+<li><strong>Autobiographical design</strong> studies systems through long, genuine use by the people who build them <a href="#r2">[2]</a>. The fit here is only partial. The builder maintains the system, but someone else lives with it. A later chapter on long projects of this kind describes a family system kept going for two years, and an outside interviewer who gathered the family’s views <a href="#r18">[18]</a>. Both ideas look worth copying.</li>
+<li><strong>Technology probes</strong> place simple, adaptable technology in real homes to learn about needs, test it and prompt new ideas. The original work was done with families <a href="#r3">[3]</a>.</li>
+</ul>
+
+<h2 id="related">Related work</h2>
+<h3>Family as technical support</h3>
+<p>Family helpers are well studied. In a Swedish survey of 1,011 device users aged 65 to 85, people most often turned to a child (52%), a partner (30%), a grandchild (23%) or a friend (21%). Only 10% often asked a professional, and 11% had nobody <a href="#r4">[4]</a>. The authors think this help depends on trust and on living close by. That challenges a project meant to work from another city.</p>
+<p>Poole and colleagues looked at why people give computer help at home, and how a helper’s identity and obligations shape it <a href="#r5">[5]</a>. Hänninen and colleagues studied younger relatives in Finland who act as “warm experts” for people over 75 <a href="#r6">[6]</a>, and later argued that relatives have limits and shouldn’t be treated as the whole answer <a href="#r22">[22]</a>. Here the helper also builds the software, which changes how much they decide.</p>
+<h3>Doing it with someone, or for them</h3>
+<p>A UK government report separates helping someone do a task from doing it for them. The first goes with growing independence. The second is quicker, and can deepen dependence <a href="#r21">[21]</a>. This is a link, not proof of cause. It matters here, because building something so that a person doesn’t have to adapt is a kind of doing it for them.</p>
+<h3>Knowing and acting</h3>
+<p>A 2026 interview study with 22 older people and their supporters found that older people were fairly relaxed about family <em>knowing</em> some things, and much less relaxed about family <em>acting</em> from far away <a href="#r7">[7]</a>. Whoever chose and installed a device tended to keep the power over it. The authors suggest three tests:</p>
+<ul><li>everyone can tell what is there and what it collects</li><li>both sides have a say before it goes in</li><li>the agreement is reopened regularly.</li></ul>
+<p>This prototype doesn’t pass all three yet. One relative bought, built and manages everything, and the link lets them act.</p>
+<p>Remote help isn’t always unwelcome. In a Canadian study, 64% of people reported meeting a computer problem about once a month and said they’d ask family. Some liked handing over control for a tedious job <a href="#r20">[20]</a>. Whether being asked first makes the difference is a question for a study.</p>
+<h3>The controls people want</h3>
+<p>Berridge and colleagues surveyed 825 adults in the United States about technology used in care <a href="#r19">[19]</a>. The table shows how many called each control very or extremely important. The survey was about devices that monitor people. This one isn’t built for that, though the games keep a few recent controller readings, so the comparison is a loose one.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Control</th><th scope="col">Share</th></tr></thead><tbody><tr><td>Pause it when I want privacy</td><td>94%</td></tr><tr><td>Decide when a video-call robot is on in my home</td><td>88%</td></tr><tr><td>Try it before deciding to keep it</td><td>84%</td></tr><tr><td>Be reminded now and then what it collects</td><td>76%</td></tr><tr><td>Be asked whether I’ve changed my mind</td><td>67%</td></tr></tbody></table></div>
+<h3>Connecting families at a distance</h3>
+<p>The Family Window was an always-on video link tried with six families, two of them for eight months. It could help people feel connected, but its value depended on close relationships and on keeping control over one’s own autonomy <a href="#r9">[9]</a>. In interviews with 26 people caring for parents from far away, keeping a parent safe was weighed against the parent’s autonomy, privacy and dignity <a href="#r8">[8]</a>. This project sends photos and notes instead of live video.</p>
+<h3>Older people as makers</h3>
+<p>Rogers and colleagues ran workshops where retired people invented with an electronics kit, and argued for seeing older people as creative rather than only in need of help <a href="#r10">[10]</a>. That challenges this project. The person it’s for should be able to shape it, not only receive it. A study of do-it-yourself assistive technology points the same way: involving older people, family and informal caregivers early improved the design <a href="#r11">[11]</a>.</p>
+<h3>Wii controllers</h3>
+<p>Using Wii equipment with older people isn’t new. Schell and colleagues reported more social connection and less loneliness over eight weeks of group Wii Bowling <a href="#r12">[12]</a>. Thirumalai and colleagues rebuilt a Balance Board into a larger platform with rails, so that wheelchair users could play. All 25 participants could play on it, compared with 12 on the standard board <a href="#r13">[13]</a>. A 2026 paper presents a toolkit for reusing the boards <a href="#r14">[14]</a>.</p>
+<h3>Dance</h3>
+<p>Sharing Dance, from Canada’s National Ballet School and Baycrest, streamed dance sessions to older adults in rural Ontario and Manitoba. Live sessions felt more connected, recorded ones were more reliable, and local staff and volunteers made them more engaging <a href="#r15">[15]</a>.</p>
+<h3>Similar projects</h3>
+<p>Other relatives are using AI tools to build something for one older person. The first three below are examples. The last two are a university project and a product.</p>
+<ul>
+<li><strong>MomTV</strong>, a TV home screen made with AI tools for the maker’s mother and updated over the same kind of private link <a href="#r24">[24]</a>.</li>
+<li><strong>A family video phone</strong> from Fukuoka, Japan, with two choices: answer and hang up <a href="#r25">[25]</a>.</li>
+<li><strong>Anubhav</strong>, a one-button voice companion that a developer built for a grandmother in a weekend challenge <a href="#r17">[17]</a>.</li>
+<li><strong>Senior-OS</strong>, from Brno University of Technology, a simplified Linux system that runs from a USB stick on an ordinary computer <a href="#r16">[16]</a>.</li>
+<li><strong>JubileeTV</strong>, a product that lets family run an older person’s TV from anywhere <a href="#r26">[26]</a>.</li>
+</ul>
+<p>The full working list is on <a href="/people">People and projects</a>.</p>
+<h3>What may be new</h3>
+<p>Less than we first thought. Each part of this project exists somewhere else, and we found several relatives building with AI. We haven’t found a project or study that puts a home screen and movement games on one projector, along with an honest record of who decides and how long each fix takes. That comes from a few days of searching, some of it with AI tools, and not from a systematic review.</p>
+
+<h2 id="limits">Limits</h2>
+<ul><li>It was made for one person, by one relative with unusual technical confidence.</li><li>It has had days of use, not months.</li><li>There was no planned study, measurement or comparison.</li><li>The builder is also the author of these notes, which invites bias.</li><li>It makes no claims about health, balance, exercise or wellbeing.</li></ul>
+
+<h2 id="ethics">Ethics and control</h2>
+<p><strong>No research data.</strong> These notes describe the technology and the author’s own work. They contain no information collected from the person it was made for.</p>
+<p><strong>Approval comes first.</strong> We’d seek ethics board review before any study with people starts, including a pilot, as Canada’s policy for research at funded institutions asks (<a href="https://ethics.gc.ca/eng/tcps2-eptc2_2022_chapter2-chapitre2.html">TCPS 2, chapter 2</a>). Family ties can also make it hard to say no, so someone outside the family should probably ask for consent.</p>
+<p><strong>Remote access is power.</strong> A link that lets a relative fix the projector could also let them change it unasked, or see what’s on it. The home screen shows whether the link is on. Still to be worked out: how the person is asked before a change, how they can undo one, and how they can end the helper’s access.</p>
+<p><strong>An open device carries risk.</strong> The FBI warned in 2025 that some off-brand Android devices come with hidden malicious software or pick it up during setup <a href="#r23">[23]</a>. The system on these projectors was cleaned up, which we expect helps. It hasn’t been measured.</p>
+
+<h2 id="study">A possible first study</h2>
+<p>This is an idea for discussion, not a plan. Follow a few pairs, each an older person and a trusted helper, for several months. Include some helpers from a seniors’ centre as well as relatives. Record:</p>
+<ul><li>each change, who asked for it, who decided, and how long it took from spotting the problem to fixing it</li><li>the helper’s time, and the cost of parts</li><li>each breakdown, who noticed, and how it was fixed</li><li>what stayed in use, and what was quietly dropped</li><li>both people’s accounts, gathered separately</li></ul>
+
+<h2 id="terms">Terms</h2>
+<dl><dt>AirPlay</dt><dd>Apple’s way of showing an iPhone or iPad screen on a bigger one.</dd><dt>Balance Board</dt><dd>A Wii controller you stand on, or rest your feet on. It senses how your weight shifts.</dd><dt>Nunchuk</dt><dd>A small second controller that plugs into the Wii Remote, for the other hand.</dd><dt>Tailscale</dt><dd>A service that makes a private, encrypted link between chosen devices.</dd><dt>Warm expert</dt><dd>A friend or relative who knows more about technology and helps someone they know with it.</dd></dl>
+
+<h2 id="refs">References</h2>
+<p>References 4, 7, 13 and 18 have been read in full, and 19, 20 and 21 in part. For the other papers and the thesis, only the abstracts have been read so far. References 17 and 23 to 26 are web pages, not studies.</p>
+<ol class="refs">
+<li id="r1">Zimmerman, J., Forlizzi, J., &amp; Evenson, S. (2007). Research through design as a method for interaction design research in HCI. <cite>Proceedings of CHI 2007</cite>, 493–502. <a href="https://doi.org/10.1145/1240624.1240704">doi.org/10.1145/1240624.1240704</a></li>
+<li id="r2">Neustaedter, C., &amp; Sengers, P. (2012). Autobiographical design in HCI research: Designing and learning through use-it-yourself. <cite>Proceedings of DIS 2012</cite>, 514–523. <a href="https://doi.org/10.1145/2317956.2318034">doi.org/10.1145/2317956.2318034</a></li>
+<li id="r3">Hutchinson, H., Mackay, W., Westerlund, B., Bederson, B. B., Druin, A., Plaisant, C., et al. (2003). Technology probes: Inspiring design for and with families. <cite>Proceedings of CHI 2003</cite>, 17–24. <a href="https://doi.org/10.1145/642611.642616">doi.org/10.1145/642611.642616</a></li>
+<li id="r4">Olsson, T., &amp; Viscovi, D. (2018). Warm experts for elderly users: Who are they and what do they do? <cite>Human Technology</cite>, 324–342. <a href="https://doi.org/10.17011/ht/urn.201811224836">doi.org/10.17011/ht/urn.201811224836</a></li>
+<li id="r5">Poole, E. S., Chetty, M., Morgan, T., Grinter, R. E., &amp; Edwards, W. K. (2009). Computer help at home: Methods and motivations for informal technical support. <cite>Proceedings of CHI 2009</cite>, 739–748. <a href="https://doi.org/10.1145/1518701.1518816">doi.org/10.1145/1518701.1518816</a></li>
+<li id="r6">Hänninen, R., Taipale, S., &amp; Luostari, R. (2021). Exploring heterogeneous ICT use among older adults: The warm experts' perspective. <cite>New Media &amp; Society, 23</cite>(6), 1584–1601. <a href="https://doi.org/10.1177/1461444820917353">doi.org/10.1177/1461444820917353</a></li>
+<li id="r7">Wang, S., Tan, N. H., &amp; Munson, S. A. (2026). Negotiating autonomy, control, and privacy in always-on home IoT technology-mediated care relationships with older adults. <cite>Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies, 10</cite>(3), 1–27. <a href="https://doi.org/10.1145/3831972">doi.org/10.1145/3831972</a></li>
+<li id="r8">Tian, Y. J. A., Dunn, M., Schicktanz, S., Savulescu, J., &amp; Wangmo, T. (2025). Distance caregiving using smart home technologies: Balancing ethical priorities in family decision-making by only children. <cite>BMC Medical Ethics, 26</cite>(1), 74. <a href="https://doi.org/10.1186/s12910-025-01210-8">doi.org/10.1186/s12910-025-01210-8</a></li>
+<li id="r9">Judge, T. K., Neustaedter, C., &amp; Kurtz, A. F. (2010). The Family Window: The design and evaluation of a domestic media space. <cite>Proceedings of CHI 2010</cite>, 2361–2370. <a href="https://doi.org/10.1145/1753326.1753682">doi.org/10.1145/1753326.1753682</a></li>
+<li id="r10">Rogers, Y., Paay, J., Brereton, M., Vaisutis, K. L., Marsden, G., &amp; Vetere, F. (2014). Never too old: Engaging retired people inventing the future with MaKey MaKey. <cite>Proceedings of CHI 2014</cite>, 3913–3922. <a href="https://doi.org/10.1145/2556288.2557184">doi.org/10.1145/2556288.2557184</a></li>
+<li id="r11">Mettler, T., Daurer, S., Bächle, M. A., &amp; Judt, A. (2023). Do-it-yourself as a means for making assistive technology accessible to elderly people: Evidence from the ICARE project. <cite>Information Systems Journal, 33</cite>(1), 56–75. <a href="https://doi.org/10.1111/isj.12352">doi.org/10.1111/isj.12352</a></li>
+<li id="r12">Schell, R., Hausknecht, S., Zhang, F., &amp; Kaufman, D. (2016). Social benefits of playing Wii Bowling for older adults. <cite>Games and Culture, 11</cite>(1–2), 81–103. <a href="https://doi.org/10.1177/1555412015607313">doi.org/10.1177/1555412015607313</a></li>
+<li id="r13">Thirumalai, M., Kirkland, W. B., Misko, S. R., Padalabalanarayanan, S., &amp; Malone, L. A. (2018). Adapting the Wii Fit Balance Board to enable active video game play by wheelchair users: User-centered design and usability evaluation. <cite>JMIR Rehabilitation and Assistive Technologies, 5</cite>(1), e2. <a href="https://doi.org/10.2196/rehab.8003">doi.org/10.2196/rehab.8003</a></li>
+<li id="r14">Valente, A., Kothari, N., Ahmed-Mahmoud, H., Esteves, A., &amp; Billinghurst, M. (2026). The Balance Toolkit: Democratizing balance-based interaction through open-source software for repurposed Wii Balance Boards. <cite>Proceedings of the ACM on Human-Computer Interaction, 10</cite>(7), 1–31. <a href="https://doi.org/10.1145/3831299">doi.org/10.1145/3831299</a></li>
+<li id="r15">Kosurko, A., Herron, R. V., Grigorovich, A., Bar, R. J., Kontos, P., Menec, V., &amp; Skinner, M. W. (2022). Dance wherever you are: The evolution of multimodal delivery for social inclusion of rural older adults. <cite>Innovation in Aging, 6</cite>(2), igab058. <a href="https://doi.org/10.1093/geroni/igab058">doi.org/10.1093/geroni/igab058</a></li>
+<li id="r16">Vojáčková, V. (2025). <cite>Binary image of Linux operating system on USB drive</cite> [Master's thesis, Brno University of Technology]. <a href="https://www.vut.cz/en/students/final-thesis/detail/167333">vut.cz, thesis 167333</a></li>
+<li id="r17">Mishra, R. (2026, October 4). <cite>Anubhav: I built a friend for my grandmother</cite>. DEV Community. <a href="https://dev.to/ranjanmishradev/anubhav-i-built-a-friend-for-my-grandmother-one-button-one-voice-one-very-happy-grandparent-2j9c">dev.to, Anubhav project page</a></li>
+<li id="r18">Lucero, A., Desjardins, A., &amp; Neustaedter, C. (2021). Longitudinal first-person HCI research methods. In <cite>Advances in longitudinal HCI research</cite>. Springer. <a href="https://doi.org/10.1007/978-3-030-67322-2_5">doi.org/10.1007/978-3-030-67322-2_5</a></li>
+<li id="r19">Berridge, C., Zhou, Y., Lazar, A., Porwal, A., Mattek, N., Gothard, S., et al. (2022). Control matters in elder care technology: Evidence and direction for designing it in. <cite>Proceedings of DIS 2022</cite>. <a href="https://doi.org/10.1145/3532106.3533471">doi.org/10.1145/3532106.3533471</a></li>
+<li id="r20">Pang, C., Wang, Z. C., McGrenere, J., Leung, R., Dai, J., &amp; Moffatt, K. (2021). Technology adoption and learning preferences for older adults: Evolving perceptions, ongoing challenges, and emerging design opportunities. <cite>Proceedings of CHI 2021</cite>. <a href="https://doi.org/10.1145/3411764.3445702">doi.org/10.1145/3411764.3445702</a></li>
+<li id="r21">UK Government. <cite>Informal and proxy support for digital inclusion: Final report</cite>. <a href="https://www.gov.uk/government/publications/how-people-are-helped-online-informal-and-proxy-digital-support/informal-and-proxy-support-for-digital-inclusion-final-report">gov.uk, final report</a></li>
+<li id="r22">Hänninen, R., &amp; Taipale, S. (2025). Warm experts among us: Conceptualising the challenges of informal digital support for older adults. <cite>New Media &amp; Society</cite>. <a href="https://doi.org/10.1177/14614448251385087">doi.org/10.1177/14614448251385087</a></li>
+<li id="r23">Federal Bureau of Investigation. (2025, June 5). <cite>Public service announcement on home internet connected devices</cite>. <a href="https://www.ic3.gov/PSA/2025/PSA250605">ic3.gov, PSA250605</a></li>
+<li id="r24">skybrian. (2026). <cite>MomTV</cite>. <a href="https://momtv.skybrian.com/">momtv.skybrian.com</a></li>
+<li id="r25"><cite>A family video phone</cite> [in Japanese]. Sakura Internet knowledge site. <a href="https://knowledge.sakura.ad.jp/50813/">knowledge.sakura.ad.jp/50813</a></li>
+<li id="r26">JubileeTV. <cite>Product website</cite>. <a href="https://getjubileetv.com">getjubileetv.com</a></li>
+</ol>
+<h3>To cite these notes</h3>
+<p>GranDroid. (2026). <cite>When a relative builds and looks after the technology: Research notes</cite> (Version 0.4). https://grandroid.ca/research</p>
+
+<h2 id="changes">What changed</h2>
+<p><strong>0.4, 29 December 2026.</strong> Toned down claims that went further than the evidence: how common these projects are, whether asking first is what matters, and whether the clean-up lowered the risk. Said how many games a person has played.</p>
+<p><strong>0.3, 29 December 2026.</strong> Read three more sources in full. Corrected who helps most: children, then partners, then grandchildren. Added closer matches, and narrowed what may be new. Added knowing and acting, the controls people want, and two questions, on friction and on safety at home.</p>
+<p><strong>0.2, 29 December 2026.</strong> Seven more sources and the first similar projects.</p>
+</div>

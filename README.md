@@ -4,9 +4,24 @@
 
 Cheap HY300-style projectors, cleaned up and turned into a simple screen for older relatives, with homemade games you play by moving.
 
-This repo holds what we learned, so that other people can use it or carry it on. The project's website is **[grandroid.ca](https://grandroid.ca)**, where you can [try the screen](https://grandroid.ca/try) in a browser.
+This repo has the code and what we learned, so that other people can use it or carry it on. The project's website is **[grandroid.ca](https://grandroid.ca)**, where you can [try the screen](https://grandroid.ca/try) in a browser.
 
-## What's here
+**[Help us watch for security fixes](SECURITY.md).** These projectors stopped getting them in 2022. That's the thing we most need other eyes on.
+
+## The code
+
+| Folder | What it is |
+|---|---|
+| [`cleaning/`](cleaning) | Copy a projector's software, take out the junk and the open doors, and install the result as an update |
+| [`home/`](home) | The home screen: big buttons, clock, weather, photos, fireplaces |
+| [`messages/`](messages) | Notes, photos and songs from a phone straight to the projector, over Tailscale |
+| [`wii/`](wii) | Wii Remotes and the Balance Board on Android with no Wii, and the games |
+| [`airplay/`](airplay) | Our small changes to an open-source AirPlay receiver |
+| [`tools/`](tools) | Build an app, set up a projector, adjust the picture |
+| [`models/`](models) | 3D models of the equipment, the room and the two robots |
+| [`site/`](site), [`demos/`](demos) | The website and the game videos |
+
+## What we learned
 
 | Page | In short |
 |---|---|
@@ -19,27 +34,37 @@ This repo holds what we learned, so that other people can use it or carry it on.
 
 *The equipment, as 3D models.*
 
-## How sure are we?
+## Where to start
 
-Not very, yet. We looked at four projectors with the same family of chip (Allwinner H713) between 17 and 29 December 2026. A fifth, with a newer chip, is still untouched. AI tools did much of the reading and testing, and a person tried the results on a wall. Where we only saw something once, the pages say so.
+- **You have one of these projectors.** Read [what's inside](findings/whats-inside.md), then [switch the worst apps off](findings/cleaning.md). That part is easy to undo.
+- **You want to build the apps.** You need a Mac or Linux computer with a JDK (17 or later) and the Android SDK (platform 36, build-tools 36.1.0). There's no Gradle. For example:
 
-Your projector may look the same from outside and be different inside.
+  ```
+  home/build.sh                            # makes home/out/Hy300Home.apk
+  cd wii/android && ./build.sh games       # makes games/out/games.apk
+  ```
+
+  The first build makes your own signing key in `~/.config/hy300`. Keep it: updates must be signed with the same one.
+- **You want to clean a whole system.** Read [`cleaning/`](cleaning) from top to bottom before you type anything.
+
+We wrote this for four projectors with an Allwinner H713 chip, on a Mac with a Linux computer beside it. Yours may look the same from outside and be different inside. AI tools wrote much of the code, and people tried it on a wall.
 
 ## What isn't here
 
-- **Our code.** Only the findings are public for now.
 - **System images.** They contain the maker's software, which isn't ours to share. An image from one projector can also break another.
-- **Ways in.** We describe the security problems but leave out the details someone would need to use them.
+- **Signing keys, backups and anything personal.** Names, places and addresses in the code are made up.
+- **Instructions for breaking in.** We say what's open and how to close it.
 
 ## Things we'd love help with
 
+- **Security fixes:** see [the watch list](SECURITY.md).
+- Cleaning profiles for other models. Copy one from [`cleaning/profiles`](cleaning/profiles).
 - Does an iPhone or iPad stay connected over AirPlay for a whole film?
 - How long is the delay between moving your arm and seeing it on the wall?
 - Do newer Wii Remotes (marked RVL-CNT-01-TR) work?
 - Does a USB sensor bar add pointing?
-- Can a projector like this be kept safe on a home network for years?
 
-If you know, please open an issue.
+Open an issue or send a pull request.
 
 ## Notes
 
@@ -47,7 +72,11 @@ This is a small research project, not a product, and it makes no health claims. 
 
 ## Reusing this
 
-The text and our pictures are under [Creative Commons Attribution 4.0](LICENSE) (CC BY 4.0). You can copy, change and share them, even commercially, as long as you credit **GranDroid**, link to [grandroid.ca](https://grandroid.ca) and say if you changed anything. The licence doesn't cover other companies' names and logos, such as the YouTube logo in the picture at the top.
+- **Code:** [MIT](LICENSE). Use it for anything, and keep the copyright line.
+- **Text, pictures, music and 3D models:** [Creative Commons Attribution 4.0](LICENSE-docs.txt). Use them for anything, credit **GranDroid**, link to [grandroid.ca](https://grandroid.ca) and say if you changed anything.
+- **The AirPlay patch** in [`airplay/`](airplay): [GPL-3.0](airplay/COPYING), like the app it changes.
+
+None of these cover other companies' names and logos, such as the YouTube logo on the home screen.
 
 ## Trademarks
 

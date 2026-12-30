@@ -44,14 +44,14 @@ For each projector, we took a full copy of its own software, removed what we did
 4. **Leave the start-up code (the bootloader) alone.** Damage there is much harder to undo.
 5. **Try it on one you can afford to lose.**
 
-We aren't sharing our images. They contain the maker's software, and the wrong one could ruin your projector.
+**[The scripts and every step are in `cleaning/`](../cleaning).** We aren't sharing finished images. They contain the maker's software, and the wrong one could ruin your projector.
 
 ## What we can't fix
 
 - The core of the system dates from 2021 and has known holes. We can't bring it fully up to date.
 - Android 11's Bluetooth is missing later fixes too, and the Wii controllers need Bluetooth.
 
-So we plan as if it could be broken into one day. It has no banking, no passwords and no email on it.
+**[You can help with this](../SECURITY.md).** Until then, we plan as if it could be broken into one day. It has no banking, no passwords and no email on it.
 
 ## Other projects
 

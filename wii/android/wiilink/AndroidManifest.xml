@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Test only: keeps asking a paired Wii Remote or Balance Board for its controller link. Signed with the projector's platform key, for BLUETOOTH_PRIVILEGED. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="ca.grandroid.wiilink" android:versionCode="1" android:versionName="0.1">
+  <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="30"/>
+  <uses-permission android:name="android.permission.BLUETOOTH"/>
+  <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"/>
+  <uses-permission android:name="android.permission.BLUETOOTH_PRIVILEGED"/>
+  <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
+  <application android:label="Wii link test" android:allowBackup="false">
+    <activity android:name=".Main" android:exported="true" android:launchMode="singleTask" android:screenOrientation="landscape"
+      android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|uiMode" android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen"/>
+  </application>
+</manifest>

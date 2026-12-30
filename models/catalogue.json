@@ -1,0 +1,653 @@
+{
+ "about": "Our own 3D models of the equipment and a living room. Sizes are measured from the models, in millimetres: width is left to right, depth is front to back.",
+ "disclaimer": "These are our own drawings of real products, without logos. The makers are not connected to this project.",
+ "items": [
+  {
+   "id": "projector",
+   "name": "Small round projector (HY300 type)",
+   "files": {
+    "glb": "glb/projector.glb",
+    "blend": "library.blend (collection \"Projector\")",
+    "picture": "renders/items/projector.png"
+   },
+   "size_mm": {
+    "width": 112.4,
+    "depth": 104.3,
+    "height": 142.2
+   },
+   "size_source": "Body 100.8 mm across and 103.5 mm long from a maker's spec sheet found by web search; overall 142 x 112 mm from a manuals.plus listing. Published sizes for this type disagree (one review site gives 170 x 90 x 100 mm). Stand shape and socket places are estimated.",
+   "use": "Shows the projector on its table, aimed at the wall.",
+   "posable_parts": {
+    "Projector_Body": "turn on X to aim up or down",
+    "Projector_Stand": "the whole projector",
+    "Projector_Lens": "marker: where the light leaves"
+   },
+   "triangles": 20848,
+   "licence": "Our own model. No copied meshes, textures or logos.",
+   "published_or_target_size_mm": {
+    "width": 112,
+    "depth": 103.5,
+    "height": 142
+   },
+   "glb_kilobytes": 557
+  },
+  {
+   "id": "projector-remote",
+   "name": "Projector's small remote",
+   "files": {
+    "glb": "glb/projector-remote.glb",
+    "blend": "library.blend (collection \"ProjectorRemote\")",
+    "picture": "renders/items/projector-remote.png"
+   },
+   "size_mm": {
+    "width": 38.0,
+    "depth": 116.2,
+    "height": 15.1
+   },
+   "size_source": "estimated",
+   "use": "The plain remote used for the home screen.",
+   "posable_parts": {},
+   "triangles": 5456,
+   "licence": "Our own model. No copied meshes, textures or logos.",
+   "published_or_target_size_mm": {
+    "width": 38,
+    "depth": 115,
+    "height": 15
+   },
+   "glb_kilobytes": 113
+  },
+  {
+   "id": "wii-remote",
+   "name": "Wii Remote",
+   "files": {
+    "glb": "glb/wii-remote.glb",
+    "blend": "library.blend (collection \"WiiRemote\")",
+    "picture": "renders/items/wii-remote.png"
+   },
+   "size_mm": {
+    "width": 36.2,
+    "depth": 147.6,
+    "height": 31.7
+   },
+   "size_source": "Width and thickness from Wikipedia (36.2 x 30.8 mm). Length 148 mm is the figure we were given; Wikipedia says 147 mm.",
+   "use": "The controller for the games.",
+   "posable_parts": {
+    "WiiRemote": "the whole remote",
+    "WiiRemote_Strap": "optional wrist strap: an editable curve, hide or delete it",
+    "WiiRemote_StrapSlider": "goes with the strap",
+    "WiiRemote_Socket": "marker: where the Nunchuk plugs in"
+   },
+   "triangles": 8352,
+   "licence": "Our own model. No copied meshes, textures or logos.",
+   "published_or_target_size_mm": {
+    "width": 36.2,
+    "depth": 148,
+    "height": 30.8
+   },
+   "size_note": "Size is for WiiRemote + WiiRemote_Buttons only, without cable or strap.",
+   "whole_file_size_mm": {
+    "width": 132.9,
+    "depth": 235.5,
+    "height": 31.7
+   },
+   "glb_kilobytes": 215
+  },
+  {
+   "id": "nunchuk",
+   "name": "Nunchuk",
+   "files": {
+    "glb": "glb/nunchuk.glb",
+    "blend": "library.blend (collection \"Nunchuk\")",
+    "picture": "renders/items/nunchuk.png"
+   },
+   "size_mm": {
+    "width": 38.0,
+    "depth": 113.8,
+    "height": 37.0
+   },
+   "size_source": "Wikipedia: 113 x 38 x 37 mm, cable 1 to 1.2 m. Curves of the body are estimated.",
+   "use": "Second-hand controller that plugs into the Wii Remote.",
+   "posable_parts": {
+    "Nunchuk_Stick": "tilts",
+    "Nunchuk_Plug": "move it and the end of the cable follows",
+    "Nunchuk_Cable": "editable curve"
+   },
+   "triangles": 5920,
+   "licence": "Our own model. No copied meshes, textures or logos.",
+   "published_or_target_size_mm": {
+    "width": 38,
+    "depth": 113,
+    "height": 37
+   },
+   "size_note": "Size is for Nunchuk + Nunchuk_Stick only, without cable or strap.",
+   "whole_file_size_mm": {
+    "width": 155.4,
+    "depth": 192.9,
+    "height": 37.0
+   },
+   "glb_kilobytes": 130
+  },
+  {
+   "id": "balance-board",
+   "name": "Wii Balance Board",
+   "files": {
+    "glb": "glb/balance-board.glb",
+    "blend": "library.blend (collection \"BalanceBoard\")",
+    "picture": "renders/items/balance-board.png"
+   },
+   "size_mm": {
+    "width": 511.0,
+    "depth": 316.4,
+    "height": 53.3
+   },
+   "size_source": "The size we were given; no maker's page confirmed it. A museum listing (about 20 x 12 3/4 x 2 1/8 inches) and a spec page (500 x 320 x 50 mm) are close. The power button faces away from the television, as in the maker's set-up page.",
+   "use": "To stand on for the balance games.",
+   "posable_parts": {
+    "BalanceBoard_LeftFoot": "marker: middle of left pad",
+    "BalanceBoard_RightFoot": "marker: middle of right pad"
+   },
+   "triangles": 4700,
+   "licence": "Our own model. No copied meshes, textures or logos.",
+   "published_or_target_size_mm": {
+    "width": 511,
+    "depth": 316,
+    "height": 53.2
+   },
+   "glb_kilobytes": 117
+  },
+  {
+   "id": "tablet",
+   "name": "Plain tablet",
+   "files": {
+    "glb": "glb/tablet.glb",
+    "blend": "library.blend (collection \"Tablet\")",
+    "picture": "renders/items/tablet.png"
+   },
+   "size_mm": {
+    "width": 248.6,
+    "depth": 179.5,
+    "height": 8.3
+   },
+   "size_source": "estimated (a typical 11-inch tablet)",
+   "use": "To show a tablet next to the projector.",
+   "posable_parts": {
+    "Tablet_Screen": "swap the picture in the material \"Tablet screen\""
+   },
+   "triangles": 1082,
+   "licence": "Our own model. No copied meshes, textures or logos.",
+   "published_or_target_size_mm": {
+    "width": 248.6,
+    "depth": 179.5,
+    "height": 8.3
+   },
+   "glb_kilobytes": 43
+  },
+  {
+   "id": "phone",
+   "name": "Plain phone",
+   "files": {
+    "glb": "glb/phone.glb",
+    "blend": "library.blend (collection \"Phone\")",
+    "picture": "renders/items/phone.png"
+   },
+   "size_mm": {
+    "width": 71.5,
+    "depth": 147.6,
+    "height": 9.1
+   },
+   "size_source": "estimated (a typical phone)",
+   "use": "To show a phone in the picture.",
+   "posable_parts": {
+    "Phone_Screen": "swap the picture in the material \"Phone screen\""
+   },
+   "triangles": 1082,
+   "licence": "Our own model. No copied meshes, textures or logos.",
+   "published_or_target_size_mm": {
+    "width": 71.5,
+    "depth": 147.6,
+    "height": 9.1
+   },
+   "glb_kilobytes": 38
+  },
+  {
+   "id": "screen",
+   "name": "Projected picture",
+   "files": {
+    "glb": "glb/screen.glb",
+    "blend": "library.blend (collection \"Screen\")",
+    "picture": "renders/items/screen.png"
+   },
+   "size_mm": {
+    "width": 1771.0,
+    "depth": 0.0,
+    "height": 996.0
+   },
+   "size_source": "An 80-inch 16:9 picture, chosen by us",
+   "use": "The picture on the wall.",
+   "posable_parts": {
+    "Screen": "swap the picture in the material \"Screen picture\""
+   },
+   "triangles": 2,
+   "licence": "Our own model. No copied meshes, textures or logos.",
+   "published_or_target_size_mm": {
+    "width": 1771,
+    "depth": 0,
+    "height": 996
+   },
+   "glb_kilobytes": 96
+  },
+  {
+   "id": "light-beam",
+   "name": "Soft light beam",
+   "files": {
+    "glb": "glb/light-beam.glb",
+    "blend": "library.blend (collection \"LightBeam\")",
+    "picture": "renders/items/light-beam.png"
+   },
+   "size_mm": {
+    "width": 1771.0,
+    "depth": 2200.0,
+    "height": 1332.9
+   },
+   "size_source": "Made to fit the picture; 2.2 m throw is estimated",
+   "use": "Shows that the picture comes from the projector.",
+   "posable_parts": {},
+   "triangles": 8,
+   "licence": "Our own model. No copied meshes, textures or logos.",
+   "glb_kilobytes": 3
+  },
+  {
+   "id": "wall-back",
+   "name": "Picture wall",
+   "files": {
+    "glb": "glb/wall-back.glb",
+    "blend": "library.blend (collection \"WallBack\")",
+    "picture": "renders/items/wall-back.png"
+   },
+   "size_mm": {
+    "width": 4400.0,
+    "depth": 117.0,
+    "height": 2500.0
+   },
+   "size_source": "chosen by us",
+   "use": "Half of the cut-away corner.",
+   "posable_parts": {},
+   "triangles": 218,
+   "licence": "Our own model. No copied meshes, textures or logos.",
+   "published_or_target_size_mm": {
+    "width": 4400,
+    "depth": 116,
+    "height": 2500
+   },
+   "glb_kilobytes": 13
+  },
+  {
+   "id": "wall-side",
+   "name": "Side wall",
+   "files": {
+    "glb": "glb/wall-side.glb",
+    "blend": "library.blend (collection \"WallSide\")",
+    "picture": "renders/items/wall-side.png"
+   },
+   "size_mm": {
+    "width": 4600.0,
+    "depth": 117.0,
+    "height": 2500.0
+   },
+   "size_source": "chosen by us",
+   "use": "Half of the cut-away corner.",
+   "posable_parts": {},
+   "triangles": 218,
+   "licence": "Our own model. No copied meshes, textures or logos.",
+   "published_or_target_size_mm": {
+    "width": 4600,
+    "depth": 116,
+    "height": 2500
+   },
+   "glb_kilobytes": 13
+  },
+  {
+   "id": "floor",
+   "name": "Wooden floor",
+   "files": {
+    "glb": "glb/floor.glb",
+    "blend": "library.blend (collection \"Floor\")",
+    "picture": "renders/items/floor.png"
+   },
+   "size_mm": {
+    "width": 4500.0,
+    "depth": 4700.0,
+    "height": 81.0
+   },
+   "size_source": "chosen by us",
+   "use": "Floor of the room.",
+   "posable_parts": {},
+   "triangles": 94,
+   "licence": "Our own model. No copied meshes, textures or logos.",
+   "published_or_target_size_mm": {
+    "width": 4500,
+    "depth": 4700,
+    "height": 81
+   },
+   "glb_kilobytes": 71
+  },
+  {
+   "id": "armchair",
+   "name": "Mustard armchair",
+   "files": {
+    "glb": "glb/armchair.glb",
+    "blend": "library.blend (collection \"Armchair\")",
+    "picture": "renders/items/armchair.png"
+   },
+   "size_mm": {
+    "width": 900.0,
+    "depth": 792.3,
+    "height": 894.0
+   },
+   "size_source": "estimated",
+   "use": "Where the player sits.",
+   "posable_parts": {
+    "Armchair_Cushion": "seat cushion",
+    "Armchair_Pillow": "loose pillow, optional"
+   },
+   "triangles": 6988,
+   "licence": "Our own model. No copied meshes, textures or logos.",
+   "glb_kilobytes": 142
+  },
+  {
+   "id": "second-chair",
+   "name": "Second chair",
+   "files": {
+    "glb": "glb/second-chair.glb",
+    "blend": "library.blend (collection \"SecondChair\")",
+    "picture": "renders/items/second-chair.png"
+   },
+   "size_mm": {
+    "width": 646.0,
+    "depth": 788.2,
+    "height": 921.4
+   },
+   "size_source": "estimated",
+   "use": "A seat for company.",
+   "posable_parts": {
+    "SecondChair_Seat": "cushion",
+    "SecondChair_Back": "cushion"
+   },
+   "triangles": 5068,
+   "licence": "Our own model. No copied meshes, textures or logos.",
+   "glb_kilobytes": 98
+  },
+  {
+   "id": "side-table",
+   "name": "Side table with a small cloth",
+   "files": {
+    "glb": "glb/side-table.glb",
+    "blend": "library.blend (collection \"SideTable\")",
+    "picture": "renders/items/side-table.png"
+   },
+   "size_mm": {
+    "width": 470.0,
+    "depth": 470.0,
+    "height": 500.1
+   },
+   "size_source": "estimated",
+   "use": "Where the projector stands.",
+   "posable_parts": {
+    "SideTable_Cloth": "optional"
+   },
+   "triangles": 3400,
+   "licence": "Our own model. No copied meshes, textures or logos.",
+   "glb_kilobytes": 78
+  },
+  {
+   "id": "lamp",
+   "name": "Floor lamp",
+   "files": {
+    "glb": "glb/lamp.glb",
+    "blend": "library.blend (collection \"Lamp\")",
+    "picture": "renders/items/lamp.png"
+   },
+   "size_mm": {
+    "width": 409.4,
+    "depth": 409.4,
+    "height": 1501.4
+   },
+   "size_source": "estimated",
+   "use": "Warm light in the corner.",
+   "posable_parts": {
+    "Lamp_LightSpot": "marker: put a light here"
+   },
+   "triangles": 3436,
+   "licence": "Our own model. No copied meshes, textures or logos.",
+   "glb_kilobytes": 88
+  },
+  {
+   "id": "rug",
+   "name": "Oval rug",
+   "files": {
+    "glb": "glb/rug.glb",
+    "blend": "library.blend (collection \"Rug\")",
+    "picture": "renders/items/rug.png"
+   },
+   "size_mm": {
+    "width": 2640.0,
+    "depth": 1840.0,
+    "height": 15.0
+   },
+   "size_source": "estimated",
+   "use": "Warms up the floor.",
+   "posable_parts": {},
+   "triangles": 5244,
+   "licence": "Our own model. No copied meshes, textures or logos.",
+   "glb_kilobytes": 133
+  },
+  {
+   "id": "plant",
+   "name": "Pot plant",
+   "files": {
+    "glb": "glb/plant.glb",
+    "blend": "library.blend (collection \"Plant\")",
+    "picture": "renders/items/plant.png"
+   },
+   "size_mm": {
+    "width": 898.7,
+    "depth": 945.5,
+    "height": 1024.3
+   },
+   "size_source": "estimated",
+   "use": "Something green.",
+   "posable_parts": {},
+   "triangles": 8532,
+   "licence": "Our own model. No copied meshes, textures or logos.",
+   "glb_kilobytes": 206
+  },
+  {
+   "id": "picture-frames",
+   "name": "Three picture frames",
+   "files": {
+    "glb": "glb/picture-frames.glb",
+    "blend": "library.blend (collection \"PictureFrames\")",
+    "picture": "renders/items/picture-frames.png"
+   },
+   "size_mm": {
+    "width": 1256.0,
+    "depth": 24.0,
+    "height": 506.0
+   },
+   "size_source": "estimated",
+   "use": "Our own little landscapes for the wall.",
+   "posable_parts": {
+    "Frame_A": "move",
+    "Frame_B": "move",
+    "Frame_C": "move"
+   },
+   "triangles": 2982,
+   "licence": "Our own model. No copied meshes, textures or logos.",
+   "glb_kilobytes": 76
+  },
+  {
+   "id": "window",
+   "name": "Window with curtains",
+   "files": {
+    "glb": "glb/window.glb",
+    "blend": "library.blend (collection \"Window\")",
+    "picture": "renders/items/window.png"
+   },
+   "size_mm": {
+    "width": 1640.0,
+    "depth": 130.0,
+    "height": 1482.0
+   },
+   "size_source": "estimated",
+   "use": "Daylight.",
+   "posable_parts": {
+    "Window_Curtain_L": "move",
+    "Window_Curtain_R": "move"
+   },
+   "triangles": 5590,
+   "licence": "Our own model. No copied meshes, textures or logos.",
+   "glb_kilobytes": 129
+  },
+  {
+   "id": "wool-ball",
+   "name": "Ball of wool",
+   "files": {
+    "glb": "glb/wool-ball.glb",
+    "blend": "library.blend (collection \"WoolBall\")",
+    "picture": "renders/items/wool-ball.png"
+   },
+   "size_mm": {
+    "width": 307.8,
+    "depth": 178.1,
+    "height": 110.8
+   },
+   "size_source": "estimated",
+   "use": "A friendly touch, and a nod to our bowling game.",
+   "posable_parts": {},
+   "triangles": 6788,
+   "licence": "Our own model. No copied meshes, textures or logos.",
+   "glb_kilobytes": 190
+  },
+  {
+   "id": "mug",
+   "name": "Mug of tea",
+   "files": {
+    "glb": "glb/mug.glb",
+    "blend": "library.blend (collection \"Mug\")",
+    "picture": "renders/items/mug.png"
+   },
+   "size_mm": {
+    "width": 112.9,
+    "depth": 80.8,
+    "height": 92.0
+   },
+   "size_source": "estimated",
+   "use": "A friendly touch.",
+   "posable_parts": {},
+   "triangles": 1484,
+   "licence": "Our own model. No copied meshes, textures or logos.",
+   "glb_kilobytes": 35
+  },
+  {
+   "id": "knitter",
+   "name": "Robot character with a bun and cardigan",
+   "files": {
+    "glb": "glb/knitter.glb",
+    "blend": "library.blend (collection \"Knitter\")",
+    "picture": "renders/items/knitter.png"
+   },
+   "size_mm": {
+    "width": 702.4,
+    "depth": 485.7,
+    "height": 1515.1
+   },
+   "size_source": "chosen by us, to fit the armchair",
+   "use": "Stands in for a person: sits, stands on the board, holds a remote.",
+   "posable_parts": {
+    "Knitter_Hips": "lean or lift the whole body",
+    "Knitter_Body": "lean the upper body",
+    "Knitter_Head": "neck",
+    "Knitter_UpperArm_L": "shoulder",
+    "Knitter_LowerArm_L": "elbow",
+    "Knitter_Hand_L": "wrist",
+    "Knitter_UpperLeg_L": "hip",
+    "Knitter_LowerLeg_L": "knee",
+    "Knitter_Foot_L": "ankle",
+    "Knitter_UpperArm_R": "shoulder",
+    "Knitter_LowerArm_R": "elbow",
+    "Knitter_Hand_R": "wrist",
+    "Knitter_UpperLeg_R": "hip",
+    "Knitter_LowerLeg_R": "knee",
+    "Knitter_Foot_R": "ankle",
+    "Knitter_Hold_L": "marker: attach things held here",
+    "Knitter_Hold_R": "marker: attach things held here"
+   },
+   "triangles": 39822,
+   "licence": "Our own model. No copied meshes, textures or logos.",
+   "glb_kilobytes": 769
+  },
+  {
+   "id": "whittler",
+   "name": "Robot character with a flat cap and moustache",
+   "files": {
+    "glb": "glb/whittler.glb",
+    "blend": "library.blend (collection \"Whittler\")",
+    "picture": "renders/items/whittler.png"
+   },
+   "size_mm": {
+    "width": 686.9,
+    "depth": 584.8,
+    "height": 1455.0
+   },
+   "size_source": "chosen by us, to fit the armchair",
+   "use": "Stands in for a person: sits, stands on the board, holds a remote.",
+   "posable_parts": {
+    "Whittler_Hips": "lean or lift the whole body",
+    "Whittler_Body": "lean the upper body",
+    "Whittler_Head": "neck",
+    "Whittler_UpperArm_L": "shoulder",
+    "Whittler_LowerArm_L": "elbow",
+    "Whittler_Hand_L": "wrist",
+    "Whittler_UpperLeg_L": "hip",
+    "Whittler_LowerLeg_L": "knee",
+    "Whittler_Foot_L": "ankle",
+    "Whittler_UpperArm_R": "shoulder",
+    "Whittler_LowerArm_R": "elbow",
+    "Whittler_Hand_R": "wrist",
+    "Whittler_UpperLeg_R": "hip",
+    "Whittler_LowerLeg_R": "knee",
+    "Whittler_Foot_R": "ankle",
+    "Whittler_Hold_L": "marker: attach things held here",
+    "Whittler_Hold_R": "marker: attach things held here"
+   },
+   "triangles": 33500,
+   "licence": "Our own model. No copied meshes, textures or logos.",
+   "glb_kilobytes": 619
+  },
+  {
+   "id": "room",
+   "name": "Whole living room",
+   "files": {
+    "glb": "glb/room.glb",
+    "blend": "library.blend (scene \"Room\")",
+    "picture": "renders/wide-room.jpg"
+   },
+   "size_mm": {
+    "width": 4501.0,
+    "depth": 4701.0,
+    "height": 2581.0
+   },
+   "size_source": "chosen by us",
+   "use": "The whole scene for web pages. The wall picture is the mesh called \"Screen\"; the see-through light is \"Beam\".",
+   "posable_parts": {
+    "Screen": "swap its picture",
+    "Beam": "hide it if you like",
+    "Knitter_...": "as in the knitter item",
+    "Whittler_...": "as in the whittler item"
+   },
+   "triangles": 168998,
+   "licence": "Our own model. The wall picture is our own home screen.",
+   "glb_kilobytes": 3835
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+name: Security fix or warning
+description: You saw a new hole or a new fix that touches these projectors
+title: "Security: "
+body:
+  - type: input
+    id: link
+    attributes: {label: Link, description: "The bulletin, CVE or release"}
+    validations: {required: true}
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part?
+      options: [Android 11, Linux kernel, Graphics driver, Bluetooth, Wi-Fi, Web engine, AirPlay receiver, Tailscale, SmartTube, Something else]
+    validations: {required: true}
+  - type: textarea
+    id: note
+    attributes: {label: In a sentence, description: "What it lets someone do, and whether there is a fix we could use. Guesses are fine, say so"}
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Can you help?
+      options: [{label: I could try to bring the fix over}, {label: I could test it on a projector}]

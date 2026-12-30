@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A hole in our own code
+    url: https://github.com/slopcouver/grandroid/security/advisories/new
+    about: Please tell us privately first.

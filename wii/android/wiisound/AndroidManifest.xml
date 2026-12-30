@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A trial: can a Wii Remote's own speaker play a sound from the projector? Not part of the games. Only adb can start it. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="ca.grandroid.wiisound" android:versionCode="1" android:versionName="0.1">
+    <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+    <uses-permission android:name="android.permission.BLUETOOTH_PRIVILEGED" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <application android:label="Wii sound trial" android:allowBackup="false">
+        <service android:name=".SoundService" android:exported="true" android:permission="android.permission.DUMP" />
+    </application>
+</manifest>

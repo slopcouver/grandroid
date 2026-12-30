@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The home screen.
+
+     targetSdk 29 with requestLegacyExternalStorage: on Android 11 this lets the
+     app list plain video and photo files on the projector and on a USB drive, also ones
+     the media index has not seen. The build grants READ_EXTERNAL_STORAGE. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="ca.grandroid.hy300.home"
+    android:versionCode="35"
+    android:versionName="2.20-e">
+    <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="29" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Only for the weather, and only if home_weather is set. See Weather.java. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Only to say if Bluetooth is on and what is connected. -->
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <!-- Declared by our copy of the AirPlay app, only for apps signed with the same key. -->
+    <uses-permission android:name="ca.grandroid.hy300.permission.KEEP" />
+    <!-- Messages needs no permission from us: it compares our certificate with its own. It only has to be
+         in this list, or Android 11 may hide it and its number from us. -->
+    <queries>
+        <package android:name="ca.grandroid.sharing" />
+        <package android:name="app.smarttube.fdroid" />
+        <package android:name="ca.grandroid.party.tv" />
+        <package android:name="ca.grandroid.hy300.airplay" />
+        <package android:name="io.github.jqssun.airplay" />
+        <package android:name="com.tailscale.ipn" />
+        <package android:name="ca.grandroid.lean" />
+        <package android:name="com.android.tv.settings" />
+        <package android:name="com.htc.htcsettings" />
+        <package android:name="com.softwinner.TvdVideo" />
+        <package android:name="com.softwinner.awlivetv" />
+    </queries>
+    <application android:label="Home" android:allowBackup="false"
+        android:hasCode="true"
+        android:requestLegacyExternalStorage="true">
+        <activity android:name=".HomeActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:excludeFromRecents="true"
+            android:stateNotNeeded="true"
+            android:resizeableActivity="false"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|density|fontScale|uiMode|locale|layoutDirection|touchscreen"
+            android:theme="@android:style/Theme.Material.Light.NoActionBar.Fullscreen">
+            <intent-filter android:priority="2">
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <!-- Not a service: started when My photos and videos looks at a USB drive or opens a photo. In its
+             own process because Android closes any process with a folder or file open on a drive that is pulled out. -->
+        <provider android:name=".Finder"
+            android:authorities="ca.grandroid.hy300.home.find"
+            android:exported="false"
+            android:process=":find" />
+        <!-- Every 15 minutes: asks Tailscale to connect if it stopped, and AirPlay to keep running. Only Android itself can start it. -->
+        <service android:name=".HelpJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+    </application>
+</manifest>

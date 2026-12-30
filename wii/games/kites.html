@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Long Tails</title>
+<style>*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#1d3a5c;color:#fff;font:700 24px system-ui,sans-serif}canvas{position:fixed;left:0;top:0;width:100%;height:100%}
+#say{position:fixed;left:0;right:0;top:9%;text-align:center;font-size:7.5vh;line-height:1.2;text-shadow:0 2px 12px #1d3a5c}#say small{display:block;font-size:4.6vh;font-weight:600}
+#n{position:fixed;left:0;right:0;bottom:2.5%;height:9vh}#n span{position:absolute;width:20vw;margin-left:-10vw;text-align:center;font-size:7vh;line-height:9vh;font-variant-numeric:tabular-nums}</style>
+<canvas id="c"></canvas><div id="say"></div><div id="n"></div>
+<script type="module">
+import { createGame, pretend, W, H, ROUND } from './kites.mjs';
+const $ = i => document.getElementById(i), q = new URLSearchParams(location.search), fake = Number(q.get('pretend') || 0), g = createGame();
+// ---- controllers: the app calls feed(); arrows and Enter on the projector's own remote fly one kite too ----
+let pads = [], keys = new Set(); window.feed = m => { pads = m.pads || []; };
+const map = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', Enter: 'a', ' ': 'a' }; let used = false;
+addEventListener('keydown', e => { if (map[e.key]) { keys.add(map[e.key]); used = true; e.preventDefault(); } }); addEventListener('keyup', e => keys.delete(map[e.key]));
+const input = () => fake ? pretend(fake, g) : used ? [...pads, { id: -1, keys: [...keys], tilt: null }] : pads;
+// ---- drawing: flat triangles in one buffer, so the projector does very little work ----
+const c = $('c'), gl = c.getContext('webgl', { alpha: false, antialias: true, depth: false, stencil: false, powerPreference: 'low-power' });
+const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; }, pr = gl.createProgram();
+gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;attribute vec4 k;uniform vec3 dusk;varying lowp vec4 v;void main(){gl_Position=vec4(p.x/640.-1.,1.-p.y/360.,0.,1.);v=vec4(k.rgb*dusk*k.a,k.a);}'));
+gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, 'precision lowp float;varying lowp vec4 v;void main(){gl_FragColor=v;}')); gl.linkProgram(pr); gl.useProgram(pr);
+const P = gl.getAttribLocation(pr, 'p'), K = gl.getAttribLocation(pr, 'k'), dusk = gl.getUniformLocation(pr, 'dusk'); gl.enableVertexAttribArray(P); gl.enableVertexAttribArray(K); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+const MAX = 9000, raw = new ArrayBuffer(MAX * 12), F = new Float32Array(raw), U = new Uint32Array(raw); let n = 0;
+const rgb = (h, a = 255) => (a << 24 | (h & 255) << 16 | (h >> 8 & 255) << 8 | h >> 16) >>> 0, v = (x, y, k) => { if (n < MAX) { const i = n++ * 3; F[i] = x; F[i + 1] = y; U[i + 2] = k; } };
+const tri = (a, b, d, e, f, h, k) => { v(a, b, k); v(d, e, k); v(f, h, k); }, quad = (x, y, x2, y2, k, k2) => { v(x, y, k); v(x2, y, k); v(x, y2, k2); v(x2, y, k); v(x2, y2, k2); v(x, y2, k2); };
+const disc = (x, y, r, k, m = 28) => { for (let i = 0; i < m; i++) { const a = i / m * 6.2832, b = (i + 1) / m * 6.2832; tri(x, y, x + Math.cos(a) * r, y + Math.sin(a) * r, x + Math.cos(b) * r, y + Math.sin(b) * r, k); } };
+const bar = (x, y, x2, y2, w, k) => { const dx = x2 - x, dy = y2 - y, d = Math.hypot(dx, dy) || 1, a = -dy / d * w / 2, b = dx / d * w / 2; tri(x + a, y + b, x - a, y - b, x2 + a, y2 + b, k); tri(x - a, y - b, x2 - a, y2 - b, x2 + a, y2 + b, k); };
+const buf = () => { const b = gl.createBuffer(); return b; }, put = (b, use) => { gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(raw, 0, n * 12), use); const m = n; n = 0; return m; };
+const draw = (b, m) => { gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.vertexAttribPointer(P, 2, gl.FLOAT, false, 12, 0); gl.vertexAttribPointer(K, 4, gl.UNSIGNED_BYTE, true, 12, 8); gl.drawArrays(gl.TRIANGLES, 0, m); };
+quad(0, 0, W, 300, rgb(0x3f6f9f), rgb(0x9fb4c0)); quad(0, 300, W, 600, rgb(0x9fb4c0), rgb(0xf4c48e)); const sky = buf(), skyN = put(sky, gl.STATIC_DRAW);
+const hill = (y, a, f, o, k) => { for (let x = 0; x < W; x += 32) { const h = x => y - Math.sin(x * f + o) * a - Math.sin(x * f * 2.3 + o * 2) * a * .4; v(x, h(x), k); v(x + 32, h(x + 32), k); v(x, H, k); v(x + 32, h(x + 32), k); v(x + 32, H, k); v(x, H, k); } };
+hill(560, 34, .006, 1, rgb(0x7d91a0)); hill(604, 26, .009, 3, rgb(0x4d6f73)); hill(648, 16, .012, 5, rgb(0x2c4a4c)); const land = buf(), landN = put(land, gl.STATIC_DRAW), live = buf();
+// Each kite has its own shape as well as its own colour.
+const KITE = [[0xf2694f, 0xb9402e], [0xf6c445, 0xc48f17], [0x7fd1e8, 0x3b93b5], [0xc3e27a, 0x84a93a]], BOW = [0xff8f7a, 0xffd76a, 0xa7e3f2, 0xd6ef9a, 0xe6b3f0, 0xffffff].map(h => rgb(h)), CSS = ['#ffa08f', '#ffd76a', '#a7e3f2', '#d6ef9a'];
+const SHAPE = [[[0, -56], [40, -10], [0, 52], [-40, -10]], [[0, -50], [66, 26], [0, 40], [-66, 26]], [[-26, -50], [26, -50], [46, -4], [0, 48], [-46, -4]], [[-40, -40], [0, -54], [40, -40], [40, 24], [0, 50], [-40, 24]]].map(s => [...s, s[0]]);
+const bow = (x, y, s, r, k) => { const a = Math.cos(r) * s, b = Math.sin(r) * s; tri(x, y, x + a - b * .6, y + b + a * .6, x + a + b * .6, y + b - a * .6, k); tri(x, y, x - a - b * .6, y - b + a * .6, x - a + b * .6, y - b - a * .6, k); };
+const line = rgb(0xffffff, 110), white = rgb(0xffffff), sparks = [];
+function paint(t) {
+  const d = g.phase === 'fly' ? 1 - g.left / ROUND : g.phase === 'end' ? 1 : 0, e = d * d;
+  gl.uniform3f(dusk, 1 - e * .5, 1 - e * .48, 1 - e * .25); draw(sky, skyN);
+  disc(980, 330 + d * 300, 54, rgb(0xffe2a0)); let m = put(live, gl.DYNAMIC_DRAW); gl.uniform3f(dusk, 1, 1 - e * .3, 1 - e * .45); draw(live, m);   // the sun is the clock
+  gl.uniform3f(dusk, 1 - e * .5, 1 - e * .48, 1 - e * .25); draw(land, landN); gl.uniform3f(dusk, 1, 1, 1);
+  for (const p of g.players) {
+    const hx = 260 + p.slot * 253, [a, b] = KITE[p.slot].map(h => rgb(h)); let ox = hx, oy = 640;
+    for (let i = 1; i <= 10; i++) { const s = i / 10, x = hx + (p.x - hx) * s, y = 640 + (p.y - 640) * s + Math.sin(s * 3.1416) * 34; bar(ox, oy, x, y, 2, line); ox = x; oy = y; }
+    let l = { x: p.x, y: p.y + 40 }; p.tail.forEach((s, i) => { bar(l.x, l.y, s.x, s.y, 4, a); l = s; });
+    p.tail.forEach((s, i) => { const j = i >> 1; if (i & 1 && j < p.bows.length) bow(s.x, s.y, 13, Math.sin(t * 2 + i) * .5, BOW[p.bows[p.bows.length - 1 - j]]); });
+    const r = Math.max(-.5, Math.min(.5, p.vx / 500)), cs = Math.cos(r), sn = Math.sin(r), S = SHAPE[p.slot], X = (q, k = 1) => p.x + (q[0] * cs - q[1] * sn) * k, Y = (q, k = 1) => p.y + (q[0] * sn + q[1] * cs) * k;
+    for (let i = 0; i < S.length - 1; i++) { tri(p.x, p.y, X(S[i], 1.1), Y(S[i], 1.1), X(S[i + 1], 1.1), Y(S[i + 1], 1.1), white); }
+    for (let i = 0; i < S.length - 1; i++) tri(p.x, p.y, X(S[i]), Y(S[i]), X(S[i + 1]), Y(S[i + 1]), S[i][0] + S[i + 1][0] > 0 ? a : b);
+  }
+  for (const b of g.bows) { const s = Math.min(1, b.age * 2) * (1 + Math.sin(b.t * 2) * .06); disc(b.x, b.y, 40 * s, rgb(0xffffff, 60), 20); bow(b.x, b.y, 28 * s, Math.sin(b.t) * .3, BOW[b.hue]); disc(b.x, b.y, 7 * s, white, 10); }
+  for (const s of sparks) { const k = s.t; for (let i = 0; i < 8; i++) { const a = i * .785 + s.x; disc(s.x + Math.cos(a) * (20 + k * 90), s.y + Math.sin(a) * (20 + k * 90) + k * k * 60, 6 * (1 - k), BOW[s.hue], 6); } }
+  m = put(live, gl.DYNAMIC_DRAW); draw(live, m); return m;
+}
+// ---- one soft note per bow ----
+let au = null; const NOTE = [261.6, 293.7, 329.6, 392, 440, 523.3]; function pluck(i, slot) { try { au = au || new AudioContext(); if (au.state !== 'running') { au.resume(); return; } const o = au.createOscillator(), v = au.createGain(), t = au.currentTime; o.type = 'triangle'; o.frequency.value = NOTE[i] * (slot % 2 ? 2 : 1); v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(.16, t + .015); v.gain.exponentialRampToValueAtTime(.001, t + 1.1); o.connect(v).connect(au.destination); o.start(t); o.stop(t + 1.2); } catch { } }
+let said = '', shown = ''; const say = h => { if (h !== said) $('say').innerHTML = said = h; };
+function words() {
+  if (g.phase === 'join') say(g.players.length ? 'Press A to join<small>Starting in ' + Math.max(1, Math.ceil(g.wait)) + '</small>' : 'Long Tails<small>Point your remote at the picture and press A</small>');
+  else if (g.phase === 'fly') say(g.left > ROUND - 5 ? 'Tilt gently to fly' : ''); else say('Together: ' + g.total + ' bows' + (g.wait <= 0 ? '<small>Press A to fly again</small>' : ''));
+  const s = g.phase === 'join' && !g.players.length ? '' : g.players.map(p => '<span style="left:' + (260 + p.slot * 253) / 12.8 + '%;color:' + CSS[p.slot] + '">' + (g.phase === 'join' ? p.slot + 1 : p.count) + '</span>').join(''); if (s !== shown) $('n').innerHTML = shown = s;
+}
+function fit() { const r = Math.min(1280 / innerWidth, devicePixelRatio || 1); c.width = Math.round(innerWidth * r); c.height = Math.round(innerHeight * r); gl.viewport(0, 0, c.width, c.height); } addEventListener('resize', fit); fit();
+const perf = window.perf = { gaps: [], work: [], most: 0 }; let last = performance.now(), log = q.has('measure'); if (log) window.game = g;
+function frame(now) {
+  const a = performance.now(), dt = Math.max(0, now - last) / 1000; last = now; g.step(dt, input());
+  for (const k of g.caught) { sparks.push({ ...k, t: 0 }); pluck(k.hue, k.slot); } for (const s of sparks) s.t += dt * 1.4; while (sparks[0]?.t >= 1) sparks.shift();
+  const m = paint(g.time); words(); if (log) { perf.gaps.push(dt * 1000); perf.work.push(performance.now() - a); perf.most = Math.max(perf.most, m); perf.phase = g.phase; perf.total = g.total; } requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script></html>

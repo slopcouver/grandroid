@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Read-only eMMC dump helper.
+     Platform-signed so it runs as the system user, which can read
+     /dev/block/mmcblk0 (0660 system:system on this firmware). One provider;
+     only the adb shell (uid 2000) or root may call it. Install, dump, uninstall. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="ca.grandroid.hy300.dump"
+    android:sharedUserId="android.uid.system"
+    android:versionCode="1"
+    android:versionName="0.1">
+    <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="30" />
+    <application android:label="HY300 Dump Helper" android:allowBackup="false"
+        android:hasCode="true">
+        <provider android:name=".DumpProvider"
+            android:authorities="ca.grandroid.hy300.dump"
+            android:exported="true" />
+    </application>
+</manifest>

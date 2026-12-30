@@ -1,0 +1,25 @@
+name: My projector
+description: What yours has inside, so we can see how the models differ
+title: "Projector: "
+body:
+  - type: markdown
+    attributes: {value: "Please leave out serial numbers, network addresses and names."}
+  - type: input
+    id: model
+    attributes: {label: Model, description: "The name on the box or the label"}
+    validations: {required: true}
+  - type: textarea
+    id: props
+    attributes:
+      label: What it says about itself
+      description: "adb shell 'getprop ro.board.platform; getprop ro.build.version.release; getprop ro.build.version.security_patch; getprop ro.build.version.incremental'"
+      render: text
+  - type: textarea
+    id: apps
+    attributes:
+      label: Any of these apps?
+      description: "adb shell pm list packages | grep -E 'expandsdk|eventupload|storeos|htcotaupdate|silentsdk'"
+      render: text
+  - type: textarea
+    id: more
+    attributes: {label: Anything else}

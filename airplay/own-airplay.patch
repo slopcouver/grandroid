@@ -1,0 +1,835 @@
+From 827ce9ed53efb0e2e35e98eb803c63c967f940a5 Mon Sep 17 00:00:00 2001
+From: hy300-e <hy300-e@localhost>
+Date: Sun, 27 Dec 2026 19:49:58 +0000
+Subject: [PATCH 1/3] Build: armeabi-v7a only, package the native libraries of
+ the F-Droid apk
+
+---
+ app/build.gradle.kts | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index 2f56e62..22ca7a5 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -11,7 +11,10 @@ val localProps = Properties().apply {
+     rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use(::load)
+ }
+ 
+-val allAbis = listOf("arm64-v8a", "armeabi-v7a", "x86_64")
++val allAbis = listOf("armeabi-v7a")
++
++// Native libraries taken unchanged from the F-Droid apk of the same commit. Without them, CMake builds all from source.
++val prebuiltNative = file("src/main/jniLibs/armeabi-v7a/libairplay_native.so").exists()
+ 
+ android {
+     namespace = "io.github.jqssun.airplay"
+@@ -44,7 +47,9 @@ android {
+         }
+     }
+ 
+-    externalNativeBuild {
++    if (prebuiltNative) {
++        packaging.jniLibs.keepDebugSymbols += "**/*.so"
++    } else externalNativeBuild {
+         cmake {
+             path = file("src/main/cpp/CMakeLists.txt")
+         }
+-- 
+2.47.3
+
+
+From 90b3f29cb0f1b7d08df57f266a66c600ad8ea780 Mon Sep 17 00:00:00 2001
+From: hy300-e <hy300-e@localhost>
+Date: Sun, 27 Dec 2026 19:54:53 +0000
+Subject: [PATCH 2/3] Projector E: go home when nobody is connected, nothing to
+ press while waiting
+
+Own application id, name "Projector", KEEP receiver for the home app, and the
+service comes back after Android kills it.
+---
+ app/build.gradle.kts                          |  6 +-
+ app/src/main/AndroidManifest.xml              | 13 +++
+ .../io/github/jqssun/airplay/ReturnHome.java  | 29 +++++++
+ .../io/github/jqssun/airplay/KeepReceiver.kt  | 22 ++++++
+ .../io/github/jqssun/airplay/MainActivity.kt  | 31 +++++++-
+ .../kotlin/io/github/jqssun/airplay/Prefs.kt  |  2 +-
+ .../jqssun/airplay/service/AirPlayService.kt  | 11 ++-
+ .../io/github/jqssun/airplay/ui/MainScreen.kt | 28 ++++---
+ .../github/jqssun/airplay/ReturnHomeTest.java | 79 +++++++++++++++++++
+ 9 files changed, 203 insertions(+), 18 deletions(-)
+ create mode 100644 app/src/main/java/io/github/jqssun/airplay/ReturnHome.java
+ create mode 100644 app/src/main/kotlin/io/github/jqssun/airplay/KeepReceiver.kt
+ create mode 100644 app/src/test/java/io/github/jqssun/airplay/ReturnHomeTest.java
+
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index 22ca7a5..1210b24 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -33,11 +33,11 @@ android {
+     }
+ 
+     defaultConfig {
+-        applicationId = "io.github.jqssun.airplay"
++        applicationId = "ca.grandroid.hy300.airplay"
+         minSdk = 23
+         targetSdk = 37
+-        versionCode = 36
+-        versionName = "0.0.36"
++        versionCode = 3601
++        versionName = "0.0.36-e1"
+ 
+         externalNativeBuild {
+             cmake {
+diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
+index bfe06e7..5e4e8e7 100644
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+@@ -14,6 +14,10 @@
+     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+ 
++    <permission
++        android:name="ca.grandroid.hy300.permission.KEEP"
++        android:protectionLevel="signature" />
++
+     <uses-feature android:name="android.software.leanback" android:required="false" />
+     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+     <uses-feature android:name="android.hardware.faketouch" android:required="false" />
+@@ -61,6 +65,15 @@
+             </intent-filter>
+         </receiver>
+ 
++        <receiver
++            android:name=".KeepReceiver"
++            android:exported="true"
++            android:permission="ca.grandroid.hy300.permission.KEEP">
++            <intent-filter>
++                <action android:name="ca.grandroid.hy300.airplay.KEEP" />
++            </intent-filter>
++        </receiver>
++
+         <receiver
+             android:name=".SettingsReceiver"
+             android:exported="true"
+diff --git a/app/src/main/java/io/github/jqssun/airplay/ReturnHome.java b/app/src/main/java/io/github/jqssun/airplay/ReturnHome.java
+new file mode 100644
+index 0000000..47abaa8
+--- /dev/null
++++ b/app/src/main/java/io/github/jqssun/airplay/ReturnHome.java
+@@ -0,0 +1,29 @@
++package io.github.jqssun.airplay;
++
++/** Decides when the waiting page gives way to the home screen. No Android in here, so it can be tested on its own. */
++public final class ReturnHome {
++    public static final long WAIT_MS = 6000;
++
++    private boolean waiting;
++    private long since;
++
++    /**
++     * True when nobody has been connected for WAIT_MS without a break, with the page in front the whole time.
++     * After a yes the count starts again.
++     *
++     * @param connections number of senders, or -1 while that is not known
++     */
++    public boolean update(long nowMs, int connections, boolean inFront, boolean stay) {
++        if (connections != 0 || !inFront || stay) {
++            waiting = false;
++            return false;
++        }
++        if (!waiting) {
++            waiting = true;
++            since = nowMs;
++        }
++        if (nowMs - since < WAIT_MS) return false;
++        waiting = false;
++        return true;
++    }
++}
+diff --git a/app/src/main/kotlin/io/github/jqssun/airplay/KeepReceiver.kt b/app/src/main/kotlin/io/github/jqssun/airplay/KeepReceiver.kt
+new file mode 100644
+index 0000000..9139b3b
+--- /dev/null
++++ b/app/src/main/kotlin/io/github/jqssun/airplay/KeepReceiver.kt
+@@ -0,0 +1,22 @@
++package io.github.jqssun.airplay
++
++import android.content.BroadcastReceiver
++import android.content.Context
++import android.content.Intent
++import androidx.core.content.ContextCompat
++import io.github.jqssun.airplay.service.AirPlayService
++
++/** Our home app asks now and then whether AirPlay is still on. Starts it if not, otherwise does nothing. */
++class KeepReceiver : BroadcastReceiver() {
++    override fun onReceive(context: Context, intent: Intent) {
++        if (intent.action != ACTION_KEEP || AirPlayService.running) return
++        ContextCompat.startForegroundService(
++            context,
++            Intent(context, AirPlayService::class.java).setAction(AirPlayService.ACTION_START_SERVER)
++        )
++    }
++
++    private companion object {
++        const val ACTION_KEEP = "ca.grandroid.hy300.airplay.KEEP"
++    }
++}
+diff --git a/app/src/main/kotlin/io/github/jqssun/airplay/MainActivity.kt b/app/src/main/kotlin/io/github/jqssun/airplay/MainActivity.kt
+index 44288e9..ac07e46 100644
+--- a/app/src/main/kotlin/io/github/jqssun/airplay/MainActivity.kt
++++ b/app/src/main/kotlin/io/github/jqssun/airplay/MainActivity.kt
+@@ -10,6 +10,7 @@ import android.content.res.Configuration
+ import android.os.Build
+ import android.os.Bundle
+ import android.os.IBinder
++import android.os.SystemClock
+ import android.util.Rational
+ import android.view.WindowManager
+ import androidx.activity.ComponentActivity
+@@ -38,6 +39,8 @@ class MainActivity : ComponentActivity() {
+     private val viewModel: MainViewModel by viewModels()
+     private var service: AirPlayService? = null
+     val isInPip = mutableStateOf(false)
++    // for the person who maintains the projector: no return to the home screen, and all buttons and tabs
++    private val stay = mutableStateOf(false)
+     private val logCallback: (String) -> Unit = { viewModel.addLog(it) }
+     private val pinCallback: (String?) -> Unit = { viewModel.showPin(it) }
+ 
+@@ -64,6 +67,7 @@ class MainActivity : ComponentActivity() {
+     override fun onCreate(savedInstanceState: Bundle?) {
+         super.onCreate(savedInstanceState)
+         enableEdgeToEdge()
++        if (savedInstanceState == null) stay.value = intent.getBooleanExtra(EXTRA_STAY, false)
+ 
+         val missing = buildList {
+             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !_granted(Manifest.permission.POST_NOTIFICATIONS)) {
+@@ -77,8 +81,12 @@ class MainActivity : ComponentActivity() {
+ 
+         lifecycleScope.launch {
+             repeatOnLifecycle(Lifecycle.State.STARTED) {
++                val returnHome = ReturnHome()
+                 while (true) {
+                     viewModel.updateFromService()
++                    val front = lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) || isInPip.value
++                    val connections = service?.connectionCount?.value ?: -1
++                    if (returnHome.update(SystemClock.uptimeMillis(), connections, front, stay.value)) _goHome()
+                     delay(200)
+                 }
+             }
+@@ -113,6 +121,8 @@ class MainActivity : ComponentActivity() {
+                 MainScreen(
+                     viewModel = viewModel,
+                     isInPip = isInPip.value,
++                    stay = stay.value,
++                    onHome = ::_goHome,
+                     onSurfaceAvailable = { viewModel.onSurfaceAvailable(it) },
+                     onSurfaceDestroyed = { viewModel.onSurfaceDestroyed(it) },
+                     onPip = { enterPip() },
+@@ -122,12 +132,25 @@ class MainActivity : ComponentActivity() {
+         }
+     }
+ 
++    private fun _goHome() {
++        if (isInPip.value) return finish()
++        startActivity(
++            Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
++                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_USER_ACTION)
++        )
++    }
++
++    override fun onNewIntent(intent: Intent) {
++        super.onNewIntent(intent)
++        if (intent.getBooleanExtra(EXTRA_STAY, false)) stay.value = true
++    }
++
+     private fun _granted(permission: String) =
+         ContextCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_GRANTED
+ 
+     private fun _autoStart() {
+         val svc = service ?: return
+-        if (viewModel.pref(Prefs.AUTO_START).value && svc.serverState.value == AirPlayService.ServerState.STOPPED && hasLocalNetwork()) {
++        if (viewModel.pref(Prefs.AUTO_START).value && svc.serverState.value != AirPlayService.ServerState.RUNNING && hasLocalNetwork()) {
+             viewModel.startServer()
+         }
+     }
+@@ -165,6 +188,7 @@ class MainActivity : ComponentActivity() {
+         super.onStart()
+         _syncLocalNetwork()
+         _refreshForeground()
++        _autoStart()
+     }
+ 
+     fun enterPip() {
+@@ -199,6 +223,7 @@ class MainActivity : ComponentActivity() {
+ 
+     override fun onStop() {
+         super.onStop()
++        if (!isChangingConfigurations) stay.value = false
+         // never stop mid-session
+         if (!viewModel.pref(Prefs.RUN_IN_BACKGROUND).value && !isChangingConfigurations &&
+             viewModel.serverState.value == AirPlayService.ServerState.RUNNING &&
+@@ -215,4 +240,8 @@ class MainActivity : ComponentActivity() {
+         unbindService(connection)
+         super.onDestroy()
+     }
++
++    private companion object {
++        const val EXTRA_STAY = "stay"
++    }
+ }
+diff --git a/app/src/main/kotlin/io/github/jqssun/airplay/Prefs.kt b/app/src/main/kotlin/io/github/jqssun/airplay/Prefs.kt
+index dfa7492..040cf82 100644
+--- a/app/src/main/kotlin/io/github/jqssun/airplay/Prefs.kt
++++ b/app/src/main/kotlin/io/github/jqssun/airplay/Prefs.kt
+@@ -72,7 +72,7 @@ object Prefs {
+ 
+     fun forced(v: String) = when (v) { ON -> true; OFF -> false; else -> null }
+ 
+-    val SERVER_NAME = str("server_name", "Android AirPlay", restart = true)
++    val SERVER_NAME = str("server_name", "Projector", restart = true)
+     val SERVER_PORT = int("server_port", 7000, 1..65535, restart = true)
+     val AUTO_START = bool("auto_start", true)
+     val BOOT_AUTO_START = bool("boot_auto_start", true)
+diff --git a/app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt b/app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt
+index 974c5c2..8e9cda9 100644
+--- a/app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt
++++ b/app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt
+@@ -348,12 +348,13 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
+     }
+ 
+     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+-        if (intent?.action == ACTION_START_SERVER) {
++        // no intent: Android killed the service for memory and is starting it again
++        if (intent == null || intent.action == ACTION_START_SERVER) {
+             promoteToForeground()
+             _startServer(ensureServiceStarted = false)
+             if (_serverState.value != ServerState.RUNNING) stopSelf(startId)
+         }
+-        return START_NOT_STICKY
++        return START_STICKY
+     }
+ 
+     fun startServer() {
+@@ -460,6 +461,7 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
+         }
+ 
+         _serverState.value = ServerState.RUNNING
++        running = true
+         if (ensureServiceStarted) {
+             ContextCompat.startForegroundService(this, Intent(this, AirPlayService::class.java))
+         }
+@@ -511,6 +513,7 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
+         wakeLock?.release()
+         wakeLock = null
+         _serverState.value = ServerState.ERROR
++        running = false
+         if (foregroundStarted) {
+             ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
+             foregroundStarted = false
+@@ -559,6 +562,7 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
+         _positionMs.value = 0
+         _durationMs.value = 0
+         _serverState.value = ServerState.STOPPED
++        running = false
+         _connectionCount.value = 0
+         _clientVol = null
+         _clientVolDriveEnd()
+@@ -1177,6 +1181,9 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
+     }
+ 
+     companion object {
++        @Volatile var running = false
++            private set
++
+         private const val TAG = "AirPlayService"
+         private const val CLIENT_VOL_EPS = 0.033f
+         private const val CLIENT_VOL_MAX_STEPS = 32
+diff --git a/app/src/main/kotlin/io/github/jqssun/airplay/ui/MainScreen.kt b/app/src/main/kotlin/io/github/jqssun/airplay/ui/MainScreen.kt
+index 6918d3e..e831190 100644
+--- a/app/src/main/kotlin/io/github/jqssun/airplay/ui/MainScreen.kt
++++ b/app/src/main/kotlin/io/github/jqssun/airplay/ui/MainScreen.kt
+@@ -91,12 +91,14 @@ private enum class Tab(val labelRes: Int, val icon: ImageVector) {
+ fun MainScreen(
+     viewModel: MainViewModel,
+     isInPip: Boolean = false,
++    stay: Boolean,
++    onHome: () -> Unit,
+     onSurfaceAvailable: (android.view.Surface) -> Unit,
+     onSurfaceDestroyed: (android.view.Surface) -> Unit,
+     onPip: () -> Unit = {},
+     onLocalNetwork: () -> Unit = {}
+ ) {
+-    var tab by remember { mutableStateOf(Tab.OVERVIEW) }
++    var tab by remember(stay) { mutableStateOf(Tab.OVERVIEW) }
+     var fullscreen by remember { mutableStateOf(false) }
+     val pin by viewModel.pinCode.collectAsState()
+     val connections by viewModel.connectionCount.collectAsState()
+@@ -516,9 +518,10 @@ fun MainScreen(
+             onPip = onPip
+         )
+     } else {
++        BackHandler(enabled = !stay, onBack = onHome)
+         Scaffold(
+             bottomBar = {
+-                Column {
++                if (stay) Column {
+                     AudioMiniController(
+                         viewModel,
+                         visible = audioOnly && connections > 0 && tab != Tab.OVERVIEW,
+@@ -542,7 +545,7 @@ fun MainScreen(
+                 TabContent(
+                     tab, viewModel, video,
+                     onFullscreen = { fullscreen = true }, onPip = onPip, onLocalNetwork = onLocalNetwork,
+-                    showAudioMode = audioOnly
++                    showAudioMode = audioOnly, stay = stay
+                 )
+             }
+         }
+@@ -577,12 +580,14 @@ private fun TabContent(
+     onFullscreen: () -> Unit,
+     onPip: () -> Unit,
+     onLocalNetwork: () -> Unit,
+-    showAudioMode: Boolean
++    showAudioMode: Boolean,
++    stay: Boolean
+ ) {
+     when (tab) {
+         Tab.OVERVIEW -> OverviewContent(
+             viewModel, video,
+-            onFullscreen = onFullscreen, onPip = onPip, onLocalNetwork = onLocalNetwork, showAudioMode = showAudioMode
++            onFullscreen = onFullscreen, onPip = onPip, onLocalNetwork = onLocalNetwork, showAudioMode = showAudioMode,
++            stay = stay
+         )
+         Tab.LOGS -> LogsScreen(viewModel)
+         Tab.SETTINGS -> SettingsScreen(viewModel)
+@@ -596,7 +601,8 @@ private fun OverviewContent(
+     onFullscreen: () -> Unit,
+     onPip: () -> Unit,
+     onLocalNetwork: () -> Unit,
+-    showAudioMode: Boolean = false
++    showAudioMode: Boolean = false,
++    stay: Boolean
+ ) {
+     val state by viewModel.serverState.collectAsState()
+     val localNetwork by viewModel.localNetwork.collectAsState()
+@@ -611,8 +617,8 @@ private fun OverviewContent(
+     val debugInfo by viewModel.debugInfo.collectAsState()
+     val tv = isTv()
+     val startFocus = remember { FocusRequester() }
+-    LaunchedEffect(Unit) {
+-        if (tv) startFocus.requestFocus()
++    LaunchedEffect(stay) {
++        if (tv && stay) startFocus.requestFocus()
+     }
+ 
+     Column(modifier = Modifier.fillMaxSize()) {
+@@ -636,12 +642,12 @@ private fun OverviewContent(
+                 }
+                 if (state != ServerState.RUNNING || connections == 0) {
+                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
+-                        Icon(
++                        if (stay) Icon(
+                             imageVector = if (connections > 0) Icons.Default.CastConnected else Icons.Default.Cast,
+                             contentDescription = null,
+                             modifier = Modifier.size(64.dp),
+                             tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
+-                        )
++                        ) else Text(text = serverName, style = MaterialTheme.typography.headlineLarge)
+                         Spacer(Modifier.height(12.dp))
+                         Text(
+                             text = if (grant) stringResource(R.string.local_network_desc) else when (state) {
+@@ -705,7 +711,7 @@ private fun OverviewContent(
+         }
+ 
+         // controls
+-        Card(
++        if (stay) Card(
+             modifier = Modifier
+                 .fillMaxWidth()
+                 .padding(16.dp),
+diff --git a/app/src/test/java/io/github/jqssun/airplay/ReturnHomeTest.java b/app/src/test/java/io/github/jqssun/airplay/ReturnHomeTest.java
+new file mode 100644
+index 0000000..392688c
+--- /dev/null
++++ b/app/src/test/java/io/github/jqssun/airplay/ReturnHomeTest.java
+@@ -0,0 +1,79 @@
++package io.github.jqssun.airplay;
++
++/** Plain Java, no test library. Run: java io.github.jqssun.airplay.ReturnHomeTest */
++public final class ReturnHomeTest {
++    private static final long STEP = 200; // how often MainActivity asks
++    private static int checks;
++
++    private static void check(boolean ok, String what) {
++        checks++;
++        if (!ok) throw new AssertionError(what);
++    }
++
++    /** Asks every STEP from start until end (not included). Returns the time of the first yes, or -1. */
++    private static long run(ReturnHome r, long start, long end, int connections, boolean inFront, boolean stay) {
++        for (long t = start; t < end; t += STEP) if (r.update(t, connections, inFront, stay)) return t;
++        return -1;
++    }
++
++    public static void main(String[] args) {
++        ReturnHome r = new ReturnHome();
++        check(run(r, 0, 20_000, 0, true, false) == 6000, "idle page goes home at 6 s");
++
++        r = new ReturnHome();
++        check(!r.update(0, 0, true, false), "not at once");
++        check(!r.update(5999, 0, true, false), "not at 5.999 s");
++        check(r.update(6000, 0, true, false), "at 6.000 s");
++        check(!r.update(6200, 0, true, false), "one yes, not one every 200 ms");
++        check(!r.update(12_199, 0, true, false), "count starts again after a yes");
++        check(r.update(12_200, 0, true, false), "asks again if the page is still in front 6 s later");
++
++        for (int n = 1; n <= 3; n++) {
++            r = new ReturnHome();
++            check(run(r, 0, 4 * 3_600_000L, n, true, false) == -1, "never in four hours with " + n + " connected");
++        }
++
++        r = new ReturnHome();
++        check(run(r, 0, 600_000, 1, true, false) == -1, "session");
++        check(run(r, 600_000, 620_000, 0, true, false) == 606_000, "6 s after the last phone leaves");
++
++        r = new ReturnHome();
++        check(run(r, 0, 5800, 0, true, false) == -1, "5.8 s idle");
++        check(!r.update(5800, 1, true, false), "phone arrives at 5.8 s");
++        check(run(r, 6000, 60_000, 1, true, false) == -1, "and stays connected");
++        check(run(r, 60_000, 70_000, 0, true, false) == 66_000, "full 6 s after it leaves, earlier wait forgotten");
++
++        r = new ReturnHome();
++        run(r, 0, 5000, 0, true, false);
++        r.update(5000, 1, true, false);
++        check(run(r, 5200, 20_000, 0, true, false) == 11_200, "a connection seen once starts the 6 s over");
++
++        r = new ReturnHome(); // second phone takes over: 1, 2, 1, and the other order 1, 0, 1
++        run(r, 0, 1000, 1, true, false);
++        check(run(r, 1000, 2000, 2, true, false) == -1, "both connected");
++        check(run(r, 2000, 60_000, 1, true, false) == -1, "second phone alone");
++        check(run(r, 60_000, 63_000, 0, true, false) == -1, "3 s gap between phones");
++        check(run(r, 63_000, 120_000, 1, true, false) == -1, "next phone took over");
++
++        r = new ReturnHome();
++        check(run(r, 0, 60_000, 0, false, false) == -1, "never while another screen is in front");
++        check(run(r, 60_000, 70_000, 0, true, false) == 66_000, "time behind another screen does not count");
++
++        r = new ReturnHome();
++        run(r, 0, 4000, 0, true, false);
++        r.update(4000, 0, false, false);
++        check(run(r, 4200, 20_000, 0, true, false) == 10_200, "leaving the front starts the 6 s over");
++
++        r = new ReturnHome();
++        check(run(r, 0, 3_600_000, 0, true, true) == -1, "never with stay");
++
++        r = new ReturnHome();
++        check(run(r, 0, 60_000, -1, true, false) == -1, "never while the count is not known");
++
++        r = new ReturnHome(); // the phone's clock does not matter: large uptimes work too
++        long big = 1L << 40;
++        check(run(r, big, big + 10_000, 0, true, false) == big + 6000, "large times");
++
++        System.out.println("ReturnHomeTest: " + checks + " checks passed");
++    }
++}
+-- 
+2.47.3
+
+
+From 86a61b63b446a3f78cde2f0bd3b46c105da80483 Mon Sep 17 00:00:00 2001
+From: hy300-e <hy300-e@localhost>
+Date: Sun, 27 Dec 2026 20:12:18 +0000
+Subject: [PATCH 3/3] Projector E: open the page for whatever a phone starts to
+ play, keep mirroring full
+
+The page opened only for the first connection, so nothing showed after a phone
+that vanished and stayed counted. Back in mirroring now goes home instead of
+leaving a small picture for the rest of the session.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ .../io/github/jqssun/airplay/PageRules.java   | 29 ++++++++++++++
+ .../io/github/jqssun/airplay/MainActivity.kt  | 18 ++++++++-
+ .../jqssun/airplay/service/AirPlayService.kt  | 21 ++++++++--
+ .../io/github/jqssun/airplay/ui/MainScreen.kt | 23 +++++++----
+ .../github/jqssun/airplay/PageRulesTest.java  | 38 +++++++++++++++++++
+ 5 files changed, 116 insertions(+), 13 deletions(-)
+ create mode 100644 app/src/main/java/io/github/jqssun/airplay/PageRules.java
+ create mode 100644 app/src/test/java/io/github/jqssun/airplay/PageRulesTest.java
+
+diff --git a/app/src/main/java/io/github/jqssun/airplay/PageRules.java b/app/src/main/java/io/github/jqssun/airplay/PageRules.java
+new file mode 100644
+index 0000000..9e45585
+--- /dev/null
++++ b/app/src/main/java/io/github/jqssun/airplay/PageRules.java
+@@ -0,0 +1,29 @@
++package io.github.jqssun.airplay;
++
++/** When the page opens by itself, and when the mirrored picture fills it. No Android in here, so it can be tested on its own. */
++public final class PageRules {
++    public enum Event { CONNECTED, VIDEO, MIRRORING, MUSIC, SCREEN_SOUND }
++
++    private PageRules() {}
++
++    /**
++     * The first phone opens the page. After that, whatever a phone starts to play opens it again if it is not in front:
++     * a phone that vanished stays counted, so the next one is not the first.
++     *
++     * @param connectionsBefore number of senders before this event
++     */
++    public static boolean opens(Event event, int connectionsBefore, boolean inFront) {
++        switch (event) {
++            // the video player's own connections come through here too
++            case CONNECTED: return connectionsBefore == 0;
++            // belongs to a mirrored picture that has opened the page already
++            case SCREEN_SOUND: return false;
++            default: return !inFront;
++        }
++    }
++
++    /** Depends only on what is going on now, so no key and no way of leaving the page can leave the picture small. */
++    public static boolean fullPicture(boolean mirroring, int connections, boolean pinShown) {
++        return mirroring && connections > 0 && !pinShown;
++    }
++}
+diff --git a/app/src/main/kotlin/io/github/jqssun/airplay/MainActivity.kt b/app/src/main/kotlin/io/github/jqssun/airplay/MainActivity.kt
+index ac07e46..975bb58 100644
+--- a/app/src/main/kotlin/io/github/jqssun/airplay/MainActivity.kt
++++ b/app/src/main/kotlin/io/github/jqssun/airplay/MainActivity.kt
+@@ -134,6 +134,7 @@ class MainActivity : ComponentActivity() {
+ 
+     private fun _goHome() {
+         if (isInPip.value) return finish()
++        inFront = false
+         startActivity(
+             Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_USER_ACTION)
+@@ -191,6 +192,16 @@ class MainActivity : ComponentActivity() {
+         _autoStart()
+     }
+ 
++    override fun onResume() {
++        super.onResume()
++        inFront = true
++    }
++
++    override fun onPause() {
++        inFront = false
++        super.onPause()
++    }
++
+     fun enterPip() {
+         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
+         enterPictureInPictureMode(_pipParams())
+@@ -241,7 +252,10 @@ class MainActivity : ComponentActivity() {
+         super.onDestroy()
+     }
+ 
+-    private companion object {
+-        const val EXTRA_STAY = "stay"
++    companion object {
++        @Volatile var inFront = false
++            private set
++
++        private const val EXTRA_STAY = "stay"
+     }
+ }
+diff --git a/app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt b/app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt
+index 8e9cda9..351e3cb 100644
+--- a/app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt
++++ b/app/src/main/kotlin/io/github/jqssun/airplay/service/AirPlayService.kt
+@@ -33,6 +33,7 @@ import androidx.lifecycle.LifecycleService
+ import androidx.lifecycle.lifecycleScope
+ import androidx.media.app.NotificationCompat as MediaNotificationCompat
+ import io.github.jqssun.airplay.MainActivity
++import io.github.jqssun.airplay.PageRules
+ import io.github.jqssun.airplay.Prefs
+ import io.github.jqssun.airplay.R
+ import io.github.jqssun.airplay.changes
+@@ -665,6 +666,7 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
+         _videoTitle.value = ""
+         _videoPlaybackActive.value = true
+         airPlayVideoPlayer.play(location, startPositionSeconds)
++        _openPage(PageRules.Event.VIDEO)
+         // claim media-button routing for keys that arrive as media-session events
+         mediaSession?.isActive = true
+         log("AirPlay Video play: $location @ ${startPositionSeconds}s")
+@@ -689,6 +691,7 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
+             // pure music streaming (not screen mirroring audio)
+             _setAudioOnly(true)
+         }
++        _openPage(if (usingScreen) PageRules.Event.SCREEN_SOUND else PageRules.Event.MUSIC)
+         log("Audio format: ct=$ct spf=$spf screen=$usingScreen")
+     }
+ 
+@@ -798,10 +801,10 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
+     }
+ 
+     override fun onConnectionInit() {
+-        val firstConnection = _connectionCount.value == 0
++        val before = _connectionCount.value
+         _connectionCount.value++
+         log("Sender connected (${_connectionCount.value})")
+-        if (firstConnection && shouldLaunchOnConnect()) launchMainActivity()
++        _openPage(PageRules.Event.CONNECTED, before)
+     }
+ 
+     override fun onConnectionDestroy() {
+@@ -889,7 +892,12 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
+     }
+ 
+     override fun onMirrorRunning(running: Boolean) {
+-        if (running) videoRenderer.startSession() else {
++        if (running) {
++            // native code has just dropped the video of a phone that vanished: do not leave its last picture on top
++            _endVideoPlayback("AirPlay Video stopped (mirroring)")
++            _openPage(PageRules.Event.MIRRORING)
++            videoRenderer.startSession()
++        } else {
+             videoRenderer.stopSession()
+             _mirroringActive.value = false
+         }
+@@ -1146,6 +1154,13 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
+         return builder.build()
+     }
+ 
++    private fun _openPage(event: PageRules.Event, connectionsBefore: Int = _connectionCount.value) {
++        if (!shouldLaunchOnConnect()) return
++        _mainHandler.post {
++            if (PageRules.opens(event, connectionsBefore, MainActivity.inFront)) launchMainActivity()
++        }
++    }
++
+     private fun launchMainActivity() {
+         Handler(Looper.getMainLooper()).post {
+             val launchIntent = Intent(this, MainActivity::class.java)
+diff --git a/app/src/main/kotlin/io/github/jqssun/airplay/ui/MainScreen.kt b/app/src/main/kotlin/io/github/jqssun/airplay/ui/MainScreen.kt
+index e831190..cbaceca 100644
+--- a/app/src/main/kotlin/io/github/jqssun/airplay/ui/MainScreen.kt
++++ b/app/src/main/kotlin/io/github/jqssun/airplay/ui/MainScreen.kt
+@@ -48,6 +48,7 @@ import androidx.compose.ui.unit.dp
+ import androidx.core.view.WindowCompat
+ import androidx.core.view.WindowInsetsCompat
+ import androidx.core.view.WindowInsetsControllerCompat
++import io.github.jqssun.airplay.PageRules
+ import io.github.jqssun.airplay.Prefs
+ import io.github.jqssun.airplay.R
+ import io.github.jqssun.airplay.service.AirPlayService.ServerState
+@@ -108,6 +109,10 @@ fun MainScreen(
+     val mirroringActive by viewModel.mirroringActive.collectAsState()
+     val autoFullscreen by viewModel.pref(Prefs.AUTO_FULLSCREEN).collectAsState()
+ 
++    // without "stay" the picture is full whenever there is one, and Back leaves the page
++    val autoFull = !stay && autoFullscreen
++    val full = if (autoFull) PageRules.fullPicture(mirroringActive, connections, pin != null) else fullscreen
++
+     // don't use movableContentOf: moving AndroidView across subcomposition boundaries makes it crash on reparent
+     val video: @Composable () -> Unit = {
+         val aspect by viewModel.videoAspect.collectAsState()
+@@ -140,10 +145,10 @@ fun MainScreen(
+ 
+     val activity = LocalContext.current as? Activity
+     val videoScreen = videoPlaybackActive || videoSessionPending
+-    LaunchedEffect(fullscreen, videoScreen) {
++    LaunchedEffect(full, videoScreen) {
+         val window = activity?.window ?: return@LaunchedEffect
+         val controller = WindowInsetsControllerCompat(window, window.decorView)
+-        if (fullscreen || videoScreen) {
++        if (full || videoScreen) {
+             controller.hide(WindowInsetsCompat.Type.systemBars())
+             controller.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+         } else {
+@@ -498,7 +503,7 @@ fun MainScreen(
+ 
+     // restore system bars when exiting pip back to non-fullscreen
+     LaunchedEffect(isInPip) {
+-        if (!isInPip && !fullscreen) {
++        if (!isInPip && !full) {
+             val window = activity?.window ?: return@LaunchedEffect
+             WindowInsetsControllerCompat(window, window.decorView).show(WindowInsetsCompat.Type.systemBars())
+         }
+@@ -509,13 +514,14 @@ fun MainScreen(
+         if (pin != null) fullscreen = false
+     }
+ 
+-    if (fullscreen) {
+-        BackHandler { fullscreen = false }
++    if (full) {
++        BackHandler { if (autoFull) onHome() else fullscreen = false }
+         FullscreenVideo(
+             viewModel = viewModel,
+             video = video,
+             onExitFullscreen = { fullscreen = false },
+-            onPip = onPip
++            onPip = onPip,
++            buttons = !autoFull
+         )
+     } else {
+         BackHandler(enabled = !stay, onBack = onHome)
+@@ -781,7 +787,8 @@ private fun FullscreenVideo(
+     viewModel: MainViewModel,
+     video: @Composable () -> Unit,
+     onExitFullscreen: () -> Unit,
+-    onPip: () -> Unit
++    onPip: () -> Unit,
++    buttons: Boolean
+ ) {
+     val videoResolution by viewModel.videoResolution.collectAsState()
+     val debugEnabled by viewModel.pref(Prefs.DEBUG_ENABLED).collectAsState()
+@@ -804,7 +811,7 @@ private fun FullscreenVideo(
+     ) {
+         video()
+         androidx.compose.animation.AnimatedVisibility(
+-            visible = controlsVisible,
++            visible = buttons && controlsVisible,
+             modifier = Modifier.align(Alignment.TopEnd)
+         ) {
+             Row(modifier = Modifier.padding(8.dp)) {
+diff --git a/app/src/test/java/io/github/jqssun/airplay/PageRulesTest.java b/app/src/test/java/io/github/jqssun/airplay/PageRulesTest.java
+new file mode 100644
+index 0000000..2110449
+--- /dev/null
++++ b/app/src/test/java/io/github/jqssun/airplay/PageRulesTest.java
+@@ -0,0 +1,38 @@
++package io.github.jqssun.airplay;
++
++import io.github.jqssun.airplay.PageRules.Event;
++
++/** Plain Java, no test library. Run: java io.github.jqssun.airplay.PageRulesTest */
++public final class PageRulesTest {
++    private static int checks;
++
++    private static void check(boolean ok, String what) {
++        checks++;
++        if (!ok) throw new AssertionError(what);
++    }
++
++    public static void main(String[] args) {
++        check(PageRules.opens(Event.CONNECTED, 0, false), "first phone opens the page");
++        check(PageRules.opens(Event.CONNECTED, 0, true), "also while the page is on its way out");
++
++        // a phone vanished and is still counted, the user went home, the next phone comes
++        check(!PageRules.opens(Event.CONNECTED, 1, false), "connecting alone is not enough: it may be the player itself");
++        for (Event e : new Event[] {Event.VIDEO, Event.MIRRORING, Event.MUSIC}) {
++            for (int n = 0; n <= 3; n++) {
++                check(PageRules.opens(e, n, false), e + " opens the page from the home screen, " + n + " counted");
++                check(!PageRules.opens(e, n, true), e + " leaves a page in front alone, " + n + " counted");
++            }
++        }
++        for (int n = 0; n <= 3; n++) {
++            check(!PageRules.opens(Event.SCREEN_SOUND, n, false), "sound of a mirrored screen, " + n + " counted");
++        }
++
++        check(PageRules.fullPicture(true, 1, false), "mirroring fills the page, also after Back and opening it again");
++        check(PageRules.fullPicture(true, 2, false), "with a vanished phone still counted");
++        check(!PageRules.fullPicture(false, 1, false), "connected without mirroring: music or waiting, not a black page");
++        check(!PageRules.fullPicture(true, 0, false), "nobody connected: the waiting page");
++        check(!PageRules.fullPicture(true, 1, true), "the PIN must be readable");
++
++        System.out.println("PageRulesTest: " + checks + " checks passed");
++    }
++}
+-- 
+2.47.3
+

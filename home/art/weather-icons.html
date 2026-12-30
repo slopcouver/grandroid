@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8">
+<!-- The weather drawings in ../assets/weather-*.webp, each 152 x 132. See art/README.md. -->
+<style>body{margin:0;width:1216px;height:132px;display:flex}svg{width:152px;height:132px;flex:none}</style>
+<body><script>
+const cloud = (x, y, s = 1) => `<path transform="translate(${x} ${y}) scale(${s})" d="M20 42a14 14 0 0 1 1-28 20 20 0 0 1 37 4 12.5 12.5 0 0 1-1 24z" fill="#5B6B7A"/>`;
+const sun = `<circle cx="38" cy="33" r="15" fill="#E08A00"/><g stroke="#E08A00" stroke-width="6"><path d="M38 1v11M38 54v11M6 33h11M59 33h11M15 10l8 8M53 48l8 8M61 10l-8 8M23 48l-8 8"/></g>`;
+const flake = (x, y) => `<path transform="translate(${x} ${y})" d="M0-8.500V8.500M-7.400-4.200L7.400 4.200M-7.400 4.200L7.400-4.200" stroke="#0B62B8" stroke-width="4.500"/>`;
+const all = {
+  sun,
+  part: `<g transform="translate(25 0) scale(.66)">${sun}</g>${cloud(0, 20)}`,
+  cloud: cloud(0, 5),
+  rain: cloud(0, 0) + `<path d="M25 48l-5 14M40 48l-5 14M55 48l-5 14" stroke="#0B62B8" stroke-width="6"/>`,
+  storm: cloud(0, 0) + `<path d="M34 38h14l-5 10h9L29 66l6-13h-9z" fill="#E08A00"/>`,
+  snow: cloud(0, 0) + flake(20, 54) + flake(38, 57) + flake(56, 54),
+  fog: cloud(0, 0) + `<path d="M8 50h60M16 61h44" stroke="#5B6B7A" stroke-width="6"/>`,
+  moon: `<path d="M45 7A27 27 0 1 0 64 46 24 24 0 0 1 45 7z" fill="#2F4E9E"/>`,
+};
+document.body.innerHTML = Object.values(all).map(s => `<svg viewBox="0 0 76 66" fill="none">${s}</svg>`).join('');
+</script>

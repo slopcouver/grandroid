@@ -1,0 +1,286 @@
+{
+ "stock_incremental": "eng.projector.20231114.222824",
+ "build_incremental": "grandroid-b.20261227.2",
+ "home_apk": "Hy300HomeE10.apk",
+ "clock_floor": 1798329600,
+ "hidden_api_apps": [
+  "ca.grandroid.hy300.home"
+ ],
+ "default_permissions": {
+  "ca.grandroid.hy300.home": [
+   "android.permission.READ_EXTERNAL_STORAGE"
+  ],
+  "com.softwinner.TvdVideo": [
+   "android.permission.READ_EXTERNAL_STORAGE",
+   "android.permission.WRITE_EXTERNAL_STORAGE"
+  ]
+ },
+ "incremental_refs": 4,
+ "slot": "a",
+ "lp_json": "lp-slot0.json",
+ "label_like_apk": "/app/UpdateService_L010/UpdateService_L010.apk",
+ "stock_sha256": {
+  "system": "759cdbc04923ca0b442aafa0bedbfbe3b5a9a8d545482665a6a0cbfc7ee49266",
+  "vendor": "2bc863709afbe3c463daa9af82cac1d5777f1f8f8b7cd9440d6f46118ddeaa3b",
+  "product": "557a62ec36c359c652b0688efc78874130ee30b4df59b09a234b38b17dabf575"
+ },
+ "strict_remove": true,
+ "expected_absent": [
+  [
+   "system",
+   "/system/app/EventUploadService-V1",
+   "not on B"
+  ],
+  [
+   "system",
+   "/system/app/HtcOtaUpdate_QZ-V1",
+   "on B it is in product /app/HtcOtaUpdate_QZ-V1, removed there"
+  ],
+  [
+   "system",
+   "/system/app/StoreOS",
+   "not on B"
+  ],
+  [
+   "system",
+   "/system/app/HTCLauncherEN_QZ",
+   "on B the launcher is HTCLauncherHighEnglishT08_QZ-V1, removed below"
+  ],
+  [
+   "system",
+   "/system/bin/replace_file.sh",
+   "not on B; B's USB-stick copy script is mount_copy.sh, removed below"
+  ],
+  [
+   "system",
+   "/system/app/RKMusic",
+   "on B it is in product /app/RKMusic, kept: the file manager opens music files only with it; its Baidu and QQ names are blocked"
+  ],
+  [
+   "system",
+   "/system/app/NFXAccessibility",
+   "not on B"
+  ],
+  [
+   "product",
+   "/app/HYK_TEST_T08-V2",
+   "on B it is HYK_TEST_T08-V1, removed below"
+  ],
+  [
+   "product",
+   "/app/HtcOfficeSuite",
+   "not on B"
+  ]
+ ],
+ "keep": [],
+ "extra_remove": [
+  [
+   "vendor",
+   "/lib/hw/sound_trigger.primary.ares.so",
+   "sample sound-trigger driver that opens a control socket on TCP 14035"
+  ],
+  [
+   "vendor",
+   "/lib/hw/android.hardware.soundtrigger@2.0-impl.so",
+   "loader for that driver; its manifest entry goes too, see text_remove"
+  ],
+  [
+   "product",
+   "/app/HtcOtaUpdate_QZ-V1",
+   "maker's OTA updater (ota.triplesai.com, raw IP 139.199.190.220)"
+  ],
+  [
+   "product",
+   "/app/HYK_TEST_T08-V1",
+   "factory test app (system uid); F8 opened it, see keylayout_edits"
+  ],
+  [
+   "product",
+   "/app/HotackFeaturesTest_QZ",
+   "factory feature and reboot test (system uid); F9 opened it, see keylayout_edits"
+  ],
+  [
+   "product",
+   "/app/SN_and_MAC",
+   "factory tool that writes the serial number and MAC (com.hotack.writesn); no receiver or service"
+  ],
+  [
+   "system",
+   "/system/app/AirPin_PRO_V5.0",
+   "AirPin AirPlay/DLNA receiver (com.waxrain.airplaydmr2), swept the LAN on SMB; F4 opened it, see keylayout_edits"
+  ],
+  [
+   "system",
+   "/system/preinstall",
+   "holds BannerT08 (com.hotack.banner), which the preinstall script put in /data at first start; F6 opened it"
+  ],
+  [
+   "system",
+   "/system/app/HTCLauncherHighEnglishT08_QZ-V1",
+   "maker's launcher; our home app replaces it"
+  ],
+  [
+   "system",
+   "/system/app/YouTube_for_Android_TV",
+   "Google's YouTube; needs Google Play services, which go. SmartTube is the YouTube app"
+  ],
+  [
+   "system",
+   "/system/bin/mount_copy.sh",
+   "root script started by a property: copies boot logo and animation from any USB stick into the boot partition"
+  ]
+ ],
+ "extra_hosts": [
+  "euads-o.api.leiniao.com",
+  "pb-api.aodintech.com",
+  "api.pixelpioneerss.com",
+  "server.mphotool.com",
+  "server2.mphotool.com",
+  "develop.waxrain.com",
+  "geci.me",
+  "music.qq.com",
+  "qqmusic.qq.com"
+ ],
+ "extra_ueventd": {
+  "/dev/ttyUSB0": [
+   "0660",
+   "system",
+   "system"
+  ],
+  "/dev/ttyUSB1": [
+   "0660",
+   "system",
+   "system"
+  ],
+  "/dev/ttyUSB2": [
+   "0660",
+   "system",
+   "system"
+  ],
+  "/dev/ttyUSB3": [
+   "0660",
+   "system",
+   "system"
+  ],
+  "/dev/ttyACM0": [
+   "0660",
+   "system",
+   "system"
+  ],
+  "/dev/ttyACM1": [
+   "0660",
+   "system",
+   "system"
+  ],
+  "/dev/ttyACM2": [
+   "0660",
+   "system",
+   "system"
+  ]
+ },
+ "ueventd_absent": [
+  "/dev/hidraw*",
+  "/dev/sunxi_smc"
+ ],
+ "sysfs_system_only": [
+  "/sys/devices/platform/motor_ctr/motor_ctrl",
+  "/sys/devices/platform/motor_ctr/motor_ctrl_no_limit",
+  "/sys/devices/platform/motor_ctr/motor_ctrl_time",
+  "/sys/devices/platform/motor_ctr/motor_limit",
+  "/sys/devices/platform/fan_ctrl/debug_fantrl",
+  "/sys/devices/platform/soc@2900000/5240000.ge2d/backlight/tv/bl_power",
+  "/sys/devices/platform/soc@2900000/soc@2900000:leds@0/leds/status-g/brightness",
+  "/sys/devices/platform/soc@2900000/soc@2900000:leds@0/leds/pwr-r/brightness",
+  "/sys/devices/platform/soc@2900000/soc@2900000:leds@0/leds/led3-b/brightness",
+  "/sys/devices/platform/soc@2900000/2502400.twi/i2c-1/1-0018/input/input4/stk83xx/angle_report",
+  "/sys/devices/platform/soc@2900000/2502400.twi/i2c-1/1-0018/input/input4/stk83xx/angle_set",
+  "/sys/devices/platform/soc@2900000/2502400.twi/i2c-1/1-0018/input/input4/stk83xx/value",
+  "/sys/devices/platform/soc@2900000/2502400.twi/i2c-1/1-0018/input/input3/stk83xx/angle_report",
+  "/sys/devices/platform/soc@2900000/2502400.twi/i2c-1/1-0018/input/input3/stk83xx/angle_set",
+  "/sys/devices/platform/soc@2900000/2502400.twi/i2c-1/1-0018/input/input3/stk83xx/value"
+ ],
+ "text_remove": [
+  {
+   "image": "vendor",
+   "path": "/etc/vintf/manifest.xml",
+   "pattern": "    <hal format=\"hidl\">\\s*<name>android\\.hardware\\.soundtrigger</name>.*?</hal>\\n",
+   "why": "the driver is gone; if the manifest still promised it, Android would wait for it at every start and never finish booting"
+  },
+  {
+   "image": "system",
+   "path": "/system/etc/init/hw/init.rc",
+   "pattern": "\tmount vfat /dev/block/mmcblk0p1 /data/temp rw\n",
+   "why": "stock mounts the boot-logo partition (bootloader_a) read-write for every app (fmask 0000) for as long as the projector runs; only mount_copy.sh used it"
+  }
+ ],
+ "keylayout_edits": [
+  {
+   "image": "vendor",
+   "paths": [
+    "/usr/keylayout/customer_ir_ff00.kl",
+    "/usr/keylayout/sunxi-ir-uinput.kl",
+    "/usr/keylayout/sunxi-ir-vendor.kl",
+    "/usr/keylayout/sunxi-ir.kl"
+   ],
+   "comment_out": [
+    "F6",
+    "F8",
+    "F9"
+   ],
+   "rename": {
+    "F4": "F3"
+   },
+   "why": "on B the system opens the banner with F6, the factory test with F8 and the feature test with F9, with no safety net; with those apps gone the key would restart Android. F4 opened AirPin, which is gone; F3 opens Miracast"
+  },
+  {
+   "image": "vendor",
+   "paths": [
+    "/usr/keylayout/customer_ir_00ff.kl",
+    "/usr/keylayout/customer_ir_fc00.kl"
+   ],
+   "rename": {
+    "F4": "F3"
+   },
+   "why": "F4 opened AirPin, which is gone. F3 opens Miracast"
+  },
+  {
+   "image": "system",
+   "paths": [
+    "/system/usr/keylayout/Generic.kl",
+    "/system/usr/keylayout/Vendor_046d_Product_c532.kl",
+    "/system/usr/keylayout/Vendor_05ac_Product_0239.kl",
+    "/system/usr/keylayout/Vendor_22b8_Product_093d.kl"
+   ],
+   "comment_out": [
+    "F6",
+    "F8",
+    "F9"
+   ],
+   "rename": {
+    "F4": "F3"
+   },
+   "why": "same, for a USB or Bluetooth keyboard or remote"
+  },
+  {
+   "image": "system",
+   "paths": [
+    "/system/usr/keylayout/Vendor_2b54_Product_1600.kl"
+   ],
+   "rename": {
+    "F4": "F3"
+   },
+   "why": "a keyboard map that also sends F4 (written in hex); F4 opened AirPin, which is gone. F3 opens Miracast"
+  }
+ ],
+ "build_prop_set": {
+  "persist.sys.timezone": "America/Los_Angeles",
+  "ro.build.fingerprint": "ADT-3/adt3/adt3:11/RP1A.201005.006/grandroid-b.20261227.2:user/release-keys"
+ },
+ "webview_at": "/system/app/webview",
+ "oem_accepted": {
+  "ro.build.version.incremental": "B's /oem/build.prop (media_data, never written) sets it back to stock. Only shown in About; the fingerprint, which PackageManager and updates use, is set in build_prop_set and /oem has no line for it",
+  "ro.build.display.id": "B's /oem/build.prop (media_data, never written) sets it back to stock. Only shown in About; the fingerprint, which PackageManager and updates use, is set in build_prop_set and /oem has no line for it",
+  "ro.system.build.version.incremental": "B's /oem/build.prop (media_data, never written) sets it back to stock. Only shown in About; the fingerprint, which PackageManager and updates use, is set in build_prop_set and /oem has no line for it",
+  "ro.build.description": "B's /oem/build.prop (media_data, never written) sets it back to stock. Only shown in About; the fingerprint, which PackageManager and updates use, is set in build_prop_set and /oem has no line for it"
+ }
+}

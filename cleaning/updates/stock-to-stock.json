@@ -1,0 +1,60 @@
+{
+ "name": "b-stock-to-stock",
+ "timestamp": 1798329600,
+ "fingerprint": "ADT-3/adt3/adt3:11/RP1A.201005.006/eng.projector.20231114.222824:user/release-keys",
+ "device": "adt3",
+ "full": false,
+ "partitions": [
+  {
+   "name": "env",
+   "old": "/w/stock/boot/env_a.img",
+   "new": "/w/stock/boot/env_a.img",
+   "embed": true
+  },
+  {
+   "name": "boot",
+   "old": "/w/stock/boot/boot_a.img",
+   "new": "/w/stock/boot/boot_a.img"
+  },
+  {
+   "name": "vendor_boot",
+   "old": "/w/stock/boot/vendor_boot_a.img",
+   "new": "/w/stock/boot/vendor_boot_a.img"
+  },
+  {
+   "name": "dtbo",
+   "old": "/w/stock/boot/dtbo_a.img",
+   "new": "/w/stock/boot/dtbo_a.img"
+  },
+  {
+   "name": "vbmeta",
+   "old": "/w/stock/boot/vbmeta_a.img",
+   "new": "/w/stock/boot/vbmeta_a.img"
+  },
+  {
+   "name": "vbmeta_system",
+   "old": "/w/stock/boot/vbmeta_system_a.img",
+   "new": "/w/stock/boot/vbmeta_system_a.img"
+  },
+  {
+   "name": "vbmeta_vendor",
+   "old": "/w/stock/boot/vbmeta_vendor_a.img",
+   "new": "/w/stock/boot/vbmeta_vendor_a.img"
+  },
+  {
+   "name": "system",
+   "old": "/w/stock/slot_a/system_a.img",
+   "new": "/w/stock/slot_a/system_a.img"
+  },
+  {
+   "name": "vendor",
+   "old": "/w/stock/slot_a/vendor_a.img",
+   "new": "/w/stock/slot_a/vendor_a.img"
+  },
+  {
+   "name": "product",
+   "old": "/w/stock/slot_a/product_a.img",
+   "new": "/w/stock/slot_a/product_a.img"
+  }
+ ]
+}

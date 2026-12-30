@@ -1,0 +1,10 @@
+out/
+.DS_Store
+__pycache__/
+node_modules/
+*.apk
+*.img
+*.zip
+*.p12
+*.pass
+*.pk8
