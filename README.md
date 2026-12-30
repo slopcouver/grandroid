@@ -73,7 +73,7 @@ This is a small research project, not a product, and it makes no health claims. 
 ## Reusing this
 
 - **Code:** [MIT](LICENSE). Use it for anything, and keep the copyright line.
-- **Text, pictures, music and 3D models:** [Creative Commons Attribution 4.0](LICENSE-docs.txt). Use them for anything, credit **GranDroid**, link to [grandroid.ca](https://grandroid.ca) and say if you changed anything.
+- **Text, pictures, music and 3D models:** [Creative Commons Attribution 4.0](LICENSE-docs.txt). Use them for anything, credit **GranDroid**, link to [grandroid.ca](https://grandroid.ca) and say if you changed anything. One thing isn't ours: the crackling fire is [Campfire 02 by HECKFRICKER](https://freesound.org/s/729396/), CC0.
 - **The AirPlay patch** in [`airplay/`](airplay): [GPL-3.0](airplay/COPYING), like the app it changes.
 
 None of these cover other companies' names and logos, such as the YouTube logo on the home screen.

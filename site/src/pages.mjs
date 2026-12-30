@@ -4,15 +4,16 @@ import {list,kinds,checked} from './people.mjs';
 const pub=new URL('../public/',import.meta.url).pathname;
 const has=f=>existsSync(pub+f);
 const ic=n=>`<img class="ic" src="/art/i-${n}.svg" width="120" height="120" alt="">`;
-// A video if we have one, or else the picture.
+// A video if we have one, or else the picture. These have sound:
+const heard=['goose','ducks','dance','owls','kites','lean','fire'];
 const show=(name,alt,cls='')=>has(`media/${name}.mp4`)
- ?`<div class="vid"><video class="${cls}" controls muted loop playsinline preload="none" width="1280" height="720" poster="/media/${name}.webp" aria-label="Short video, no sound. ${alt}"><source src="/media/${name}.mp4" type="video/mp4"></video></div>`
+ ?`<div class="vid"><video class="${cls}" controls${heard.includes(name)?'':' muted'} loop playsinline preload="none" width="1280" height="720" poster="/media/${name}.webp" aria-label="Short video, ${heard.includes(name)?'with':'no'} sound. ${alt}"><source src="/media/${name}.mp4" type="video/mp4"></video></div>`
  :`<img class="${cls}" src="/img/${name}.webp" width="1280" height="720" loading="lazy" alt="${alt}">`;
 const kit=(n,fallback)=>has(`kit/${n}.webp`)?`<img src="/kit/${n}.webp" width="640" height="480" loading="lazy" alt="">`:`<img src="/art/i-${fallback}.svg" width="120" height="120" alt="">`;
 
 const nav=[['/','Home'],['/try','Try it'],['/guide','Guide'],['/people','People'],['/research','Research']];
 const heads='<img class="b-k" src="/art/knitter-head.svg" width="268" height="232" alt=""><img class="b-w" src="/art/whittler-head.svg" width="268" height="204" alt="">';
-const small=`<p>GranDroid is a small research project, not a product. It’s an early prototype and makes no health claims. Last changed 30 December 2026. <a href="https://github.com/slopcouver/grandroid">Our code and findings are on GitHub</a>.</p>
+const small=`<p>Last changed 30 December 2026. <a href="https://github.com/slopcouver/grandroid">Our code and findings are on GitHub</a>.</p>
 <p>The robots, icons, games and sounds are our own. Android is a trademark of Google LLC. Wii, Wii Fit, Wii Sports, Dance Dance Revolution, Just Dance, iPad, iPhone, AirPlay, FaceTime, YouTube and Tailscale are trademarks of their owners. None of them is connected to this project.</p>`;
 export const page=({path,title,desc,body,full})=>`<!doctype html>
 <html lang="en-CA"${full?' class="full"':''}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -32,7 +33,7 @@ export const page=({path,title,desc,body,full})=>`<!doctype html>
 <main id="content" tabindex="-1">
 ${body}
 </main>
-${full?`<footer class="foot slim"><p>A small research project<span>, not a product. No health claims</span>.</p><button type="button" id="more">About this room</button></footer>`:`<footer class="foot"><div class="wrap"><div class="bot">${heads}</div><div>
+${full?`<footer class="foot slim"><button type="button" id="aboutroom">About this room</button></footer>`:`<footer class="foot"><div class="wrap"><div class="bot">${heads}</div><div>
 ${small}
 </div></div></footer>`}
 </body></html>
@@ -66,7 +67,7 @@ export const home=()=>page({path:'/',title:'GranDroid OS: homemade apps and game
 <div><img src="/art/i-far.svg" width="120" height="120" alt=""><b>A relative, somewhere else</b><span>Will send new games, photos and fixes over Tailscale, an encrypted link between chosen devices. So far that’s only been tried inside one home.</span></div>
 </div>
 ${has('room.html')?`<div class="duo" id="room" style="margin-top:clamp(2.5rem,6vw,5rem)"><a class="shot roomshot" href="/room" tabindex="-1" aria-hidden="true"><img src="/img/room.webp" width="1280" height="720" loading="lazy" alt=""></a>
-<div><h2>See it in a living room</h2><p>We made a 3D room with the projector, the old controllers and two elderly robots who like to play. Turn it around, or go up close to each thing.</p>
+<div><h2>See it in a living room</h2><p>We made a 3D room with the projector, the old controllers and two elderly robots who like to play. Turn it around, go up close, or pick up the remote and use the screen on the wall.</p>
 <div class="btns"><a class="btn" href="/room">Look around in 3D</a></div></div></div>`:''}</div></section>
 
 <section class="band night" id="games"><div class="wrap"><h2>Five games, no losing</h2>
@@ -77,9 +78,9 @@ ${has('room.html')?`<div class="duo" id="room" style="margin-top:clamp(2.5rem,6v
 <article id="dance">${show('dance','Five owls in coloured hats and boots stand in a row on a wooden deck under string lights.')}<h3>Boots and Feathers</h3><p>Like Just Dance, but you copy a row of owls. It’s a real 32-count line dance. The next step lights up in words. Yellow is your right boot and blue is your left. It’s still waiting for its first human.</p><p class="uses">Anyone in the room. Nothing to hold while you dance.</p></article>
 <article id="owls">${show('owls','A ball of red wool rolls down a forest lane toward a group of round owls.')}<h3>Woolly Owls</h3><p>Like bowling in Wii Sports, with a ball of wool and sleeping owls. Aim, swing, and let go of the button. Each owl you touch wakes up, bumps its neighbours and flies to a branch.</p><p class="uses">1 to 6 players. Any Wii Remote works.</p></article>
 <article id="kites">${show('kites','Four people fly bright kites with long ribbon tails beside a lake.')}<h3>Long Tails</h3><p>A bit like Snake, but you’re flying a kite. Point your Remote and it goes there. Each bow you catch makes its tail longer. When the sun sets, everyone’s bows are added together.</p><p class="uses">1 to 4 players. A Wii Remote each.</p></article>
-<article class="big" id="lean"><a href="/try#lean"><img src="/os/lean.svg" width="1280" height="720" loading="lazy" alt="Play Lean: a blue ball rolls toward a gold one on a plain pale screen."></a><div><h3>Where it started: Lean</h3><p>This was our first game. You stand on the Balance Board and shift your weight to roll the blue ball into the gold one. It rewards quick, big leans, so the gentler Ducks in a Row took its place on the projector.</p><p class="uses">1 player. The Balance Board. Here, use arrows or a finger.</p><div class="btns"><a class="btn two" href="/try#lean">Play Lean</a></div></div></article>
+<article class="big" id="lean">${show('lean','A blue ball rolls across a plain pale screen to a gold one, which then jumps somewhere else.')}<div><h3>Where it started: Lean</h3><p>This was our first game. You stand on the Balance Board and shift your weight to roll the blue ball into the gold one. It rewards quick, big leans, so the gentler Ducks in a Row took its place on the projector.</p><p class="uses">1 player. The Balance Board. Here, use arrows or a finger.</p><div class="btns"><a class="btn two" href="/try#lean">Play Lean</a></div></div></article>
 </div>
-${has('media/goose.mp4')?'<p class="fine" style="color:#dbe4ee;margin-top:2rem">The videos come from the games themselves, with a pretend player. They have no sound.</p>':''}
+${has('media/goose.mp4')?'<p class="fine" style="color:#dbe4ee;margin-top:2rem">The videos come from the games themselves, with a pretend player. The sounds are the games’ own.</p>':''}
 <ul class="rules"><li><b>Sit or stand</b>All five are made to be played from a chair too.</li><li><b>Your own range</b>In the newer games, a small lean counts as much as a big one.</li><li><b>No lives, no game over</b>Miss a move and the game carries on.</li></ul>
 </div></section>
 
@@ -91,6 +92,10 @@ ${has('media/goose.mp4')?'<p class="fine" style="color:#dbe4ee;margin-top:2rem">
 <div>${ic('aim')}<h2>Hard to get stuck</h2>
 <p>The button you’re on is always blue. Press OK to open it, or Back to go home. The clock is huge, and the weather is there. When nothing else is playing, the picture frame shows family photos.</p>
 <div class="btns"><a class="btn" href="/try">Try it yourself</a></div></div></div>
+${has('media/fire.mp4')?`<div class="duo" id="fire"><div>${ic('fire')}<h2>A fire for the evening</h2>
+<p>The Fireplace button fills the wall with a crackling fire. There are four, and left and right change them. It goes out by itself if nobody touches the remote for four hours.</p>
+<div class="btns"><a class="btn" href="/try#fire">Light one yourself</a></div></div>
+<figure>${show('fire','Four fires, one after another: tall flames, glowing embers, a stone hearth and a wide row of flames.','shot')}<figcaption>Our own code draws these four, and the crackle is <a href="https://freesound.org/s/729396/">a real fire</a>. The projector plays filmed fires, which we aren’t allowed to share.</figcaption></figure></div>`:''}
 </div></section>
 
 <section class="band sage" id="status"><div class="wrap"><h2>Where it stands</h2>
@@ -268,23 +273,25 @@ ${Object.entries(kinds).map(([k,t])=>`<section class="group" id="${k}"><h2>${t}<
 <section style="padding-top:3.5rem"><h2>What we haven’t found yet</h2><p>We haven’t found a project that puts a home screen, movement games and care by a relative together on one projector. We may have missed one. This list comes from a few days of searching, some of it with AI tools, and not from a full review.</p><p>We’ve also mostly found relatives talking. The older person’s own voice is hard to find, here as well.</p></section>
 </div>`});
 
-const wall=(n,t)=>`<option value="${n==='home-still'?'/img/home.webp':has(`media/${n}.mp4`)?`/media/${n}.mp4`:`/img/${n}.webp`}">${t}</option>`;
-export const roomPage=()=>page({full:1,path:'/room',title:'The room in 3D: GranDroid OS',desc:'Look around a living room with the projector, the old controllers and two elderly robots.',body:`
-<h1 class="sr">The room in 3D</h1>
-<div class="stage" id="stage"><img class="poster" src="/img/room.webp" width="1280" height="720" alt="A living room with a picture projected on the wall. One robot sits in an armchair and another stands on the board.">
-<div class="wait" id="wait"><p>Moving the furniture in…</p><progress max="1" value="0" aria-label="Loading the room"></progress></div>
-<p class="hint" id="hint" hidden>Drag to turn. Pinch or scroll to zoom.</p>
-<div class="ctl" hidden><label><span>Go to</span><select id="views">${[['room','Whole room'],['projector','Projector'],['board','Board'],['chair','Armchair'],['wall','Wall']].map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select></label>
-<label><span>On the wall</span><select id="wall">${wall('home-still','Home screen')}${wall('goose','Follow the Goose')}${wall('ducks','Ducks in a Row')}${wall('dance','Boots and Feathers')}${wall('owls','Woolly Owls')}${wall('kites','Long Tails')}</select></label></div>
-<div class="zoom" role="group" aria-label="Zoom and reset" hidden><button type="button" id="in" aria-label="Move closer">+</button><button type="button" id="out" aria-label="Move back">−</button><button type="button" id="reset" aria-label="Reset the view">Reset</button></div></div>
-<dialog id="info" aria-label="About this room"><button type="button" class="shut">Close</button><h2>About this room</h2><p>This is our equipment in a living room, drawn to scale. Some of the sizes are our best guess. We made it so we can show how things are set up without filming anyone’s home. They’re our own drawings of real products, with no logos.</p><p>With a keyboard, use the arrow keys to turn the room, + or − to zoom and 0 to reset. A wall disappears while you look from behind it.</p><div class="strip">${['line-up','projector','playing','board'].filter(n=>has(`kit/scene-${n}.webp`)).map(n=>`<img src="/kit/scene-${n}.webp" width="1280" height="720" loading="lazy" alt="${{'line-up':'The equipment side by side: projector, small remote, Wii Remote, Nunchuk, Balance Board, tablet and phone.',projector:'The projector on a side table, throwing its picture on the wall.',playing:'A robot in an armchair plays with a remote.',board:'A robot stands on the board in front of a game on the wall.'}[n]}">`).join('')}</div><div class="btns"><a class="btn" href="/guide#kit">Read about the equipment</a></div><div class="legal">${small}</div></dialog>
-<script>{const d=document.getElementById('info');document.addEventListener('click',e=>{if(e.target.id==='more')d.showModal();else if(e.target===d||e.target.className==='shut')d.close()})}</script>
-<script type="module" src="/room.js"></script>`});
-
 const g=(d,w=2)=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="${w}" d="${d}"/></svg>`;
 const key=(k,label,inner)=>`<button type="button" class="k-${k}" data-k="${k}" aria-label="${label}">${inner}</button>`;
 // The remote is our own drawing of the one that comes with the projector.
 const remote=`<div class="rem"><div class="keys" role="group" aria-label="Remote">${key('power','Power',g('M12 3v9M7.500 6.200a7.500 7.500 0 1 0 9 0',2.4))}${key('source','Source: HDMI',g('M4 4h11v9H4ZM9 13v6h11V10h-5M7 8.500h5M12 14.500h5',1.8))}${key('airplay','AirPlay',g('M7 17H4V5h16v12h-3',1.8).replace('</svg>','<path fill="currentColor" d="m12 13 5 7H7Z"/></svg>'))}${key('mouse','Mouse pointer','<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 10V8a5 5 0 0 1 4.300-4.900V10ZM12.700 3.100A5 5 0 0 1 17 8v2h-4.300ZM7 11.500h10V16a5 5 0 0 1-10 0Z"/></svg>')}${key('mute','Mute',g('M4 9.500h3l5-4v13l-5-4H4ZM15.500 9.500l5 5M20.500 9.500l-5 5',1.8))}<div class="pad">${key('up','Up',g('m6 15 6-6 6 6',2.6))}${key('left','Left',g('m15 6-6 6 6 6',2.6))}${key('right','Right',g('m9 6 6 6-6 6',2.6))}${key('down','Down',g('m6 9 6 6 6-6',2.6))}${key('ok','OK','OK')}</div>${key('back','Back',g('M9 5 5 9l4 4M5 9h9a4.500 4.500 0 0 1 0 9H7'))}${key('menu','Menu: More',g('M5 7h14M5 12h14M5 17h14'))}${key('home','Home',g('m3 12 9-8 9 8M6 10v10h4v-6h4v6h4V10'))}${key('quieter','Volume down',g('M5 12h14',2.8))}${key('louder','Volume up',g('M5 12h14M12 5v14',2.8))}</div></div>`;
+export const roomPage=()=>page({full:1,path:'/room',title:'The room in 3D: GranDroid OS',desc:'Look around a living room with the projector, the old controllers and two elderly robots, and use the screen on the wall.',body:`
+<link rel="stylesheet" href="/try.css">
+<h1 class="sr">The room in 3D</h1>
+<div class="room" id="room"><div class="stage" id="stage"><img class="poster" src="/img/room.webp" width="1280" height="720" alt="A living room with a picture projected on the wall. One robot sits in an armchair and another stands on the board.">
+<div class="wait" id="wait"><p>Moving the furniture in…</p><progress max="1" value="0" aria-label="Loading the room"></progress></div>
+<p class="hint" id="hint" hidden>Drag to turn. The screen on the wall works: tap it, or press Remote.</p>
+<div class="ctl" hidden><label><span>Go to</span><select id="views">${[['room','Whole room'],['projector','Projector'],['board','Board'],['chair','Armchair'],['wall','Wall']].map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select></label>
+<button type="button" id="hold" aria-expanded="false" aria-controls="deck">Remote</button></div>
+<div class="zoom" role="group" aria-label="Zoom and reset" hidden><button type="button" id="in" aria-label="Move closer">+</button><button type="button" id="out" aria-label="Move back">−</button><button type="button" id="reset" aria-label="Reset the view">Reset</button></div></div>
+<div class="deck" id="deck" hidden><p class="say2" id="cap" aria-hidden="true"></p><p id="more" hidden></p><p class="sr" id="live" role="status"></p>${remote}</div></div>
+<div hidden><div class="tv" id="tv" role="group" aria-label="The projector’s screen, on the wall"></div></div>
+<dialog id="info" aria-label="About this room"><button type="button" class="shut">Close</button><h2>About this room</h2><p>This is our equipment in a living room, drawn to scale. Some of the sizes are our best guess. We made it so we can show how things are set up without filming anyone’s home. They’re our own drawings of real products, with no logos.</p><p>With a keyboard, use the arrow keys to turn the room, + or − to zoom and 0 to reset. A wall disappears while you look from behind it.</p><p>The screen on the wall is the same pretend one as on <a href="/try">Try it</a>, with sound. Press Remote, or tap the little remote on the side table. While the remote is out, the arrow keys, Enter and Escape work it instead of turning the room.</p><div class="strip">${['line-up','projector','playing','board'].filter(n=>has(`kit/scene-${n}.webp`)).map(n=>`<img src="/kit/scene-${n}.webp" width="1280" height="720" loading="lazy" alt="${{'line-up':'The equipment side by side: projector, small remote, Wii Remote, Nunchuk, Balance Board, tablet and phone.',projector:'The projector on a side table, throwing its picture on the wall.',playing:'A robot in an armchair plays with a remote.',board:'A robot stands on the board in front of a game on the wall.'}[n]}">`).join('')}</div><div class="btns"><a class="btn" href="/guide#kit">Read about the equipment</a></div><div class="legal">${small}</div></dialog>
+<script>{const d=document.getElementById('info');document.addEventListener('click',e=>{if(e.target.id==='aboutroom')d.showModal();else if(e.target===d||e.target.className==='shut')d.close()})}</script>
+<script src="/fire.js" defer></script><script src="/try.js" defer></script><script type="module" src="/room.js"></script>`});
+
 export const tryPage=()=>page({path:'/try',title:'Try it: GranDroid OS',desc:'A pretend version of the projector’s screen that you can use in your browser.',body:`
 <link rel="stylesheet" href="/try.css"><script>document.documentElement.classList.add('fit')</script>
 <section class="wall"><div class="wrap trywrap">
@@ -297,5 +304,5 @@ ${remote}</div>
 <dialog id="sheet"><button type="button" class="mini" data-close>Close</button><div></div></dialog>
 <section class="band" id="notebox"><div class="wrap duo top"><div>${ic('note')}<h2>Send it a note</h2><p>On the real one, family send notes from a phone or computer. Here you can play both parts. Your note stays on this page and isn’t sent to anyone.</p></div>
 <form class="send" id="send"><label>From<input name="from" maxlength="16" autocomplete="off" placeholder="You"></label><label>Your note<textarea name="text" rows="3" maxlength="110" placeholder="The kettle’s on. Come over any time."></textarea></label><button class="btn" type="submit">Send it to the screen</button></form></div></section>
-<section class="band sage" id="about"><div class="wrap"><h2>What’s different on the wall</h2><ul class="ticks"><li>The real one is as wide as your wall allows, and you sit across the room from it.</li><li>Five of the games here are recordings, and the real ones follow your arms and feet. Lean is one you can play.</li><li>We built this copy for the website. It looks and moves like the real screen, but it’s simpler.</li><li>We drew the remote from a photo. We haven’t checked what its source and mouse buttons do on ours.</li></ul><div class="btns"><a class="btn" href="/guide">Read the guide</a><a class="btn two" href="/#games">Watch the games</a><a class="btn two" href="/room">See it in a 3D room</a></div></div></section>
-<script src="/try.js" defer></script>`});
+<section class="band sage" id="about"><div class="wrap"><h2>What’s different on the wall</h2><ul class="ticks"><li>The real one is as wide as your wall allows, and you sit across the room from it.</li><li>Five of the games here are recordings, and the real ones follow your arms and feet. Lean is one you can play.</li><li>The fires here are drawn by our own code. The projector plays filmed ones, which we aren’t allowed to share. The crackle is <a href="https://freesound.org/s/729396/">a real fire</a>, recorded by HECKFRICKER.</li><li>We built this copy for the website. It looks and moves like the real screen, but it’s simpler.</li><li>We drew the remote from a photo. We haven’t checked what its source and mouse buttons do on ours.</li></ul><div class="btns"><a class="btn" href="/guide">Read the guide</a><a class="btn two" href="/#games">Watch the games</a><a class="btn two" href="/room">See it in a 3D room</a></div></div></section>
+<script src="/fire.js" defer></script><script src="/try.js" defer></script>`});

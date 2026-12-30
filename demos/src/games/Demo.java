@@ -25,7 +25,7 @@ import java.util.*;
  *   scene.json, points.bin, corners.bin   the shapes that never change, once
  *   frames.bin                            for each picture: what moves, where it is, the light
  *   words-N.png, words.txt                the words, only when they change, and which picture uses which
- *   sound.wav                             for the two with a song: what the game plays, in step with the pictures
+ *   sound.wav                             what the game plays, in step with the pictures
  * Demo <layoutlib data> <name> <out>      Demo - <name> scan   prints what happens when, to choose a piece
  */
 public class Demo {
@@ -41,6 +41,22 @@ public class Demo {
         abstract void show();                              // gives the words of now to the views
         short[] sound() { return null; }                   // what was heard in this step, at 24000 a second
         String tell() { return ""; }                       // for scan
+    }
+
+    /** Sound's thirteen notes, mixed here as the projector mixes them: a note that comes again starts again. And the Ducks' music under them, see RideActivity.Music. */
+    static final class Notes {
+        final short[][] note = new short[13][]; final int[] at = new int[13]; short[] tide; int turn; float loud = .55f, v;
+        Notes(boolean owls) { for (int i = 0; i < 13; i++) { note[i] = Sound.one(owls, i); at[i] = note[i].length; } }
+        void play(int n) { at[n % 12] = 0; } void tick() { at[12] = 0; }
+        short[] step() {
+            short[] s = new short[Sound.RATE / 60];
+            for (int k = 0; k < s.length; k++) {
+                float x = 0; for (int i = 0; i < 13; i++) if (at[i] < note[i].length) x += note[i][at[i]++];
+                if (tide != null) { if (turn % 1200 == 0) v += (loud - v) * .04f; x += tide[turn] * v; turn = (turn + 1) % tide.length; }
+                s[k] = (short) Math.max(-32767, Math.min(32767, x));
+            }
+            return s;
+        }
     }
 
     // ---- Follow the Goose ----
@@ -82,9 +98,10 @@ public class Demo {
 
     // ---- Ducks in a Row ----
     static final class DuckPlay extends Play {
-        final RideTest.Person p = RideTest.person(.12, .004, .5, .35); final Ride g; final SurfArt a = new SurfArt(); RideView view; BalanceView dot; RideView.Now now; final double from;
-        DuckPlay(int seed, double from) { this.from = from; seconds = Double.parseDouble(System.getProperty("long", "12")); art = a; g = new Ride(new Balance(null), seed); p.on = false; RideTest.run(g, p, 2); g.press("a"); RideTest.run(g, p, 1); p.on = true; }
-        void step() { g.step(DT, p.kg(g, DT)); time += (float) (DT * Math.max(.15, g.pace)); a.picture(g, (float) DT); now = new RideView.Now(g); }
+        final RideTest.Person p = RideTest.person(.12, .004, .5, .35); final Ride g; final SurfArt a = new SurfArt(); RideView view; BalanceView dot; RideView.Now now; final double from; final Notes notes = new Notes(false); int caught; short[] heard;
+        DuckPlay(int seed, double from) { this.from = from; seconds = Double.parseDouble(System.getProperty("long", "12")); art = a; notes.tide = Tide.make(); g = new Ride(new Balance(null), seed); p.on = false; RideTest.run(g, p, 2); g.press("a"); RideTest.run(g, p, 1); p.on = true; }
+        void step() { g.step(DT, p.kg(g, DT)); time += (float) (DT * Math.max(.15, g.pace)); if (caught != g.caught) { caught = g.caught; notes.play(caught * 2 % 5 + caught % 3); } notes.loud = g.phase == Ride.Phase.RIDE ? 1 : .55f; heard = notes.step(); a.picture(g, (float) DT); now = new RideView.Now(g); }
+        short[] sound() { return heard; }
         boolean starts() { return g.phase == Ride.Phase.RIDE && g.t >= from; }
         String state() { return now + String.format("|%.2f %.2f %.2f %b", g.balance.dot(), g.balance.front(), g.balance.line(), g.balance.on); }
         View[] views(Context c) { dot = new BalanceView(c); return new View[] {view = new RideView(c), dot}; }
@@ -112,7 +129,7 @@ public class Demo {
     /** Four pretend people. The game's own pretend player aims; then a made-up arm holds the button, swings and lets go, through the real Hand and Swing. */
     static final class OwlPlay extends Play {
         final Owls g; final OwlArt a = new OwlArt(); final Hand hand = new Hand(s -> { }); final Pads pads = new Pads(); final Together together; Board view; Board.Now now; final int turn;
-        List<double[]> arm; double swing = -1;
+        List<double[]> arm; double swing = -1; final Notes notes = new Notes(true); int beats; short[] heard;
         OwlPlay(int seed, int turn, double seconds) { this.turn = turn; this.seconds = seconds; art = a; g = new Owls(seed); g.pretendPeople = 4; together = new Together(g, null, "", q -> { }); hand.zeros.put(1, new Zero("-31 -27 -31 97")); pads.add(1, false).tilt = new int[] {-31, 66, -31}; }
         void step() {
             Pads.Pad p = pads.all().get(0); int arrow = 0; p.keys = 0; p.tilt = new int[] {-31, 66, -31};
@@ -124,12 +141,15 @@ public class Demo {
             }
             hand.step(g, pads.all(), (float) DT);
             together.step((float) DT, arrow);
+            for (int n : g.hoots) notes.play(n);
+            int b = (int) (g.carry / Owls.BEAT); if (b > beats && b <= 12) notes.tick(); beats = b; heard = notes.step();
             a.picture(g, (float) DT); time = g.time; now = new Board.Now(together, hand.feels);
         }
         /** The same choice as Owls.pretend, without its press at the end. */
         private int aim() { float to = 0, best = -1; for (Owls.Bird b : g.owls) { float n = 0; for (Owls.Bird o : g.owls) n += Math.max(0, 1 - Math.abs(o.x - b.x)); n += (b.note + g.who + g.turn) % 5 * .3f; if (n > best) { best = n; to = b.x * Owls.AIM / b.y; } } return Math.abs(to - g.aim) > .05f && g.since < 6 ? to > g.aim ? 1 : -1 : 0; }
         boolean starts() { return g.phase == Owls.Phase.AIM && g.at == turn && g.ball == 0 && g.since > .1; }
         String state() { return now.toString(); }
+        short[] sound() { return heard; }
         View[] views(Context c) { return new View[] {view = new Board(c)}; }
         void show() { view.show(now); }
         String tell() { return String.format("%s turn %d ball %d since %.1f aim %.2f carried %b last %d woke %d total %d", g.phase, g.at, g.ball, g.since, g.aim, g.carried, g.last, g.woke, g.total); }
@@ -137,7 +157,7 @@ public class Demo {
 
     // ---- Long Tails ----
     static final class KitePlay extends Play {
-        final Kites g; final Art a = new Art(); final double from; double flown; final TextView[] number = new TextView[4]; TextView big, small;
+        final Kites g; final Art a = new Art(); final double from; double flown; final TextView[] number = new TextView[4]; TextView big, small; final Notes notes = new Notes(false); short[] heard;
         KitePlay(int seed, double from) { g = new Kites(seed); this.from = from; art = a; seconds = Double.parseDouble(System.getProperty("long", "11")); }
 /** Four people who each go for a bow of their own; with none left over, back to their own part of the sky. The readings are made as in Kites.pretend: tilt, each remote with its own zero, and a hand that shakes a little and takes its time. */
         final double[] hx = new double[4], hy = new double[4], vx = new double[4], vy = new double[4]; final Kites.Bow[] mine = new Kites.Bow[4];
@@ -160,7 +180,8 @@ public class Demo {
             }
             return all;
         }
-        void step() { g.step((float) DT, people()); a.picture(g, (float) DT); time = g.time; if (g.phase == Kites.Phase.FLY) flown += DT; }
+        short[] sound() { return heard; }
+        void step() { g.step((float) DT, people()); for (Kites.Catch c : g.caught) notes.play(c.hue + c.slot % 2 * 6); heard = notes.step(); a.picture(g, (float) DT); time = g.time; if (g.phase == Kites.Phase.FLY) flown += DT; }
         boolean starts() { return g.phase == Kites.Phase.FLY && flown >= from; }
         /** KitesActivity.words, while flying: the first five seconds say how, and each kite's number of bows is under it. */
         String top() { return g.left > Kites.ROUND - 5 ? "Tilt gently to fly" : ""; }

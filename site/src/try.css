@@ -77,3 +77,13 @@
 @container rem (max-height:16.8rem) and (min-width:19rem){.fit .keys{--b:2.75rem;--p:min(12rem,calc(100cqh - 1.2rem),calc(100cqw - 4*var(--b) - 2rem));width:100%;padding:.6rem .5rem;gap:.35rem 0;grid-template-columns:1fr 1fr var(--p) 1fr 1fr;grid-template-areas:"pw so dp ai mu" "ba me dp mo ho" "vd vd dp vu vu"}.fit .k-quieter,.fit .k-louder{border-radius:3rem;border:1.5px solid #0b0c0d;margin-inline:.25rem}}
 }
 @media(max-height:500px) and (max-width:1000px) and (orientation:landscape){.fit .desk{--w:min(calc((100svh - 9.2rem)*16/9),calc(100vw - 18rem));display:grid;grid-template-columns:var(--w) minmax(14.5rem,1fr);grid-template-rows:calc(var(--w)*9/16) auto;align-content:center;gap:.6rem 1.1rem}.fit .tv{grid-area:1/1;width:var(--w);height:calc(var(--w)*9/16);aspect-ratio:auto}.fit .under{grid-area:2/1;height:2.75rem}.fit .say2{font-size:.78rem;line-height:1.18}.fit .rem{grid-area:1/2/3/3;min-height:0;height:100%}}
+
+/* In the 3D room: the screen hangs on the wall without a frame, and the remote is beside the room, or under it where the page is narrow. */
+.under3d .tv{width:1280px;height:720px;border:0;box-shadow:none;outline:0;aspect-ratio:auto}
+.deck{flex:none;background:var(--sage,#cfe5da);border-left:3px solid var(--ink);padding:1rem 1.2rem;display:flex;flex-direction:column;justify-content:center;gap:1rem;width:18.5rem;box-sizing:border-box}.deck[hidden]{display:none}.deck .say2{min-height:4.2em;font-size:1.1rem}
+@media(min-width:801px),(orientation:landscape){.full .room{flex-direction:row}}
+@media(max-width:800px),(max-height:680px){.deck .say2{display:none}.deck{padding:.6rem;width:16.5rem}.deck .keys{--b:2.75rem;--p:min(11rem,calc(100dvh - 15.5rem));width:100%;box-sizing:border-box;padding:.7rem .5rem;gap:.5rem 0;border-radius:1.6rem;grid-template-columns:repeat(10,1fr);grid-template-areas:"pw pw so so ai ai mo mo mu mu" "dp dp dp dp dp dp dp dp dp dp" "ba ba me me ho ho vd vd vu vu"}}
+@media(max-width:800px) and (orientation:portrait){.deck{width:auto;border-left:0;border-top:3px solid var(--ink);padding:.5rem}.deck .keys{--p:9.5rem;max-width:27rem;padding:.6rem .5rem;gap:.35rem 0;grid-template-columns:1fr 1fr var(--p) 1fr 1fr;grid-template-areas:"pw so dp ai mu" "ba me dp mo ho" "vd vd dp vu vu"}}
+@media(max-width:800px),(max-height:500px){.room:has(.deck:not([hidden])) .zoom{display:none}}
+@media(max-width:359px) and (orientation:portrait){.deck .keys{--b:2.5rem;--p:8rem}}
+@media(max-width:800px),(max-height:680px){.deck .k-quieter,.deck .k-louder{border-radius:3rem;border:1.5px solid #0b0c0d;margin-inline:.15rem}}
