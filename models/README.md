@@ -40,6 +40,7 @@ On a web page with three.js, `texture` being your new picture:
 
     blender -b models/library.blend -P models/render.py -- --list
     blender -b models/library.blend -P models/render.py -- --camera "Seated player" --size 1280x720 --samples 64 --out seated.jpg
+    blender -b models/library.blend -P models/turntable.py -- --out /tmp/turn     # the projector turning once, as pictures; about 10 minutes
 
 For a new view, open `library.blend`, copy a camera, move it, give it a name, save the file under a new name, and use that name after `--camera`.
 

@@ -8,10 +8,10 @@ OWN = 'our own model'
 #      posable parts, objects to measure, camera angle for its picture)
 ITEMS = {
     'projector': dict(
-        make=gear.make_projector, title='Small round projector (HY300 type)', size=(112, 103.5, 142),
-        source='Body 100.8 mm across and 103.5 mm long from a maker\'s spec sheet found by web search; overall 142 x 112 mm '
-               'from a manuals.plus listing. Published sizes for this type disagree (one review site gives 170 x 90 x 100 mm). '
-               'Stand shape and socket places are estimated.',
+        make=gear.make_projector, title='Small tube-shaped projector (HY300 type)', size=None,
+        source='Measured from photos of a real one: the USB and HDMI sockets gave the scale (tube about 90 mm across), and three views '
+               'together the length (141 mm, give or take 4). A manuals.plus listing gives 142 x 112 mm, which fits. The real one\'s '
+               'brand name is left off.',
         use='Shows the projector on its table, aimed at the wall.',
         parts={'Projector_Body': 'turn on X to aim up or down', 'Projector_Stand': 'the whole projector', 'Projector_Lens': 'marker: where the light leaves'},
         view=(-38, 16)),
@@ -31,7 +31,7 @@ ITEMS = {
         measure=['Nunchuk', 'Nunchuk_Stick'], view=(-32, 40)),
     'balance-board': dict(
         make=gear.make_balance_board, title='Wii Balance Board', size=(511, 316, 53.2),
-        source='The size we were given; no maker\'s page confirmed it. A museum listing (about 20 x 12 3/4 x 2 1/8 inches) and a spec page (500 x 320 x 50 mm) are close. '
+        source='Shape measured from a product picture, without the logos. The size is the one we were given; no maker\'s page confirmed it. A museum listing (about 20 x 12 3/4 x 2 1/8 inches) and a spec page (500 x 320 x 50 mm) are close. '
                'The power button faces away from the television, as in the maker\'s set-up page.',
         use='To stand on for the balance games.', parts={'BalanceBoard_LeftFoot': 'marker: middle of left pad', 'BalanceBoard_RightFoot': 'marker: middle of right pad'},
         view=(-32, 34)),

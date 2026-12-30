@@ -18,7 +18,7 @@ const photos=['<img class="full" src="/os/lake.webp" alt="">',`<div class="full"
 const photoSay=['a lake','a field of yellow roses','an old robot in a cardigan','an old robot with a moustache'];
 const notes=[{from:'Sam',text:'The yellow roses are out at last. These are for you. 🌼',pic:true,seen:false,up:false}];
 // file, name, what it's like, what you do, who, what you hold
-const games=[['goose','Follow the Goose','Like Guitar Hero, but you play it with your arms.','Wing shapes float down the river. Lift that arm as each one arrives.','1 player','A Wii Remote and a Nunchuk, or two Remotes'],
+const games=[['goose','Follow the Goose','Like Dance Dance Revolution, but with your arms.','Wing shapes float down the river. Lift that arm as each one arrives.','1 player','A Wii Remote and a Nunchuk, or two Remotes'],
  ['ducks','Ducks in a Row','Like the balance games in Wii Fit, on a slow wave.','Lean a little to each side. Ducklings you reach follow along behind you.','1 player','Stand or sit with your feet on the Balance Board'],
  ['dance','Boots and Feathers','Like Just Dance, but you copy a row of owls.','It’s a real line dance. Yellow is your right boot and blue is your left.','Anyone in the room','Nothing to hold'],
  ['owls','Woolly Owls','Like bowling in Wii Sports, with a ball of wool.','Swing the Remote and let go of the button. Owls you touch wake up.','1 to 6 players','Any Wii Remote works'],

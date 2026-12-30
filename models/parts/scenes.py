@@ -1,7 +1,7 @@
 """Puts the items together: the living room (two set-ups) and the line-up."""
 import math
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 from . import gear, people, studio
 from .core import *   # noqa: F401,F403
 from .items import COLLECTION
@@ -108,8 +108,8 @@ def add_beam(s, lens):
 
 
 def power_cable(s, p, pts):
-    plug = world(part(p, 'Projector_Body')) @ Vector((-.011, .0505, -.024))
-    back = world(part(p, 'Projector_Body')) @ Vector((-.011, .085, -.028))
+    body = world(part(p, 'Projector_Body'))
+    plug, back = body @ (gear.SOCKET + Vector((0, .010, -.012))), body @ (gear.SOCKET + Vector((0, .016, -.034)))
     c = bpy.data.collections.new(f'{s.tag}: PowerCable')
     s.root.children.link(c)
     cu = bpy.data.curves.new('PowerCable', 'CURVE')
@@ -118,6 +118,11 @@ def power_cable(s, p, pts):
     set_cord(cu, [plug, back] + pts)
     o = link(bpy.data.objects.new('PowerCable', cu), coll=c)
     o['part'] = 'PowerCable'
+    k = Shape()
+    k.add(slab(.0150, .0240, .0170, .0030, .0020, .0004, 3, 2), mat('Power cable', '#3a424a', .6), FRONT.inverted())
+    q = link(bpy.data.objects.new('PowerPlug', k.mesh('PowerPlug')), coll=c)
+    q['part'] = 'PowerPlug'
+    q.matrix_world = body @ Matrix.Translation(gear.SOCKET)
     k = Shape()
     pale = mat('Pale grey plastic', '#d5d9dc', .4)
     k.add(slab(.075, .115, .008, .008, .003, .001, 4, 2), mat('White plastic', '#eceeec', .32), FRONT)

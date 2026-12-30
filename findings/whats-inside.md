@@ -4,7 +4,7 @@ We looked through the software on four second-hand HY300-type projectors before 
 
 ## Names they're sold under
 
-![The projector: a white cylinder with a round black front, held in a U-shaped stand](../pictures/projector.jpg)
+![The projector: a white tube with a round black grille and a lens set into the front, held by two slim arms on a round foot](../pictures/projector.jpg)
 
 *Our 3D model of one.*
 

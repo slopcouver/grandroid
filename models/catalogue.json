@@ -4,32 +4,27 @@
  "items": [
   {
    "id": "projector",
-   "name": "Small round projector (HY300 type)",
+   "name": "Small tube-shaped projector (HY300 type)",
    "files": {
     "glb": "glb/projector.glb",
     "blend": "library.blend (collection \"Projector\")",
     "picture": "renders/items/projector.png"
    },
    "size_mm": {
-    "width": 112.4,
-    "depth": 104.3,
-    "height": 142.2
+    "width": 101.4,
+    "depth": 150.5,
+    "height": 113.1
    },
-   "size_source": "Body 100.8 mm across and 103.5 mm long from a maker's spec sheet found by web search; overall 142 x 112 mm from a manuals.plus listing. Published sizes for this type disagree (one review site gives 170 x 90 x 100 mm). Stand shape and socket places are estimated.",
+   "size_source": "Measured from photos of a real one: the USB and HDMI sockets gave the scale (tube about 90 mm across), and three views together the length (141 mm, give or take 4). A manuals.plus listing gives 142 x 112 mm, which fits. The real one's brand name is left off.",
    "use": "Shows the projector on its table, aimed at the wall.",
    "posable_parts": {
     "Projector_Body": "turn on X to aim up or down",
     "Projector_Stand": "the whole projector",
     "Projector_Lens": "marker: where the light leaves"
    },
-   "triangles": 20848,
+   "triangles": 32771,
    "licence": "Our own model. No copied meshes, textures or logos.",
-   "published_or_target_size_mm": {
-    "width": 112,
-    "depth": 103.5,
-    "height": 142
-   },
-   "glb_kilobytes": 557
+   "glb_kilobytes": 953
   },
   {
    "id": "projector-remote",
@@ -137,23 +132,23 @@
    },
    "size_mm": {
     "width": 511.0,
-    "depth": 316.4,
-    "height": 53.3
+    "depth": 316.0,
+    "height": 53.2
    },
-   "size_source": "The size we were given; no maker's page confirmed it. A museum listing (about 20 x 12 3/4 x 2 1/8 inches) and a spec page (500 x 320 x 50 mm) are close. The power button faces away from the television, as in the maker's set-up page.",
+   "size_source": "Shape measured from a product picture, without the logos. The size is the one we were given; no maker's page confirmed it. A museum listing (about 20 x 12 3/4 x 2 1/8 inches) and a spec page (500 x 320 x 50 mm) are close. The power button faces away from the television, as in the maker's set-up page.",
    "use": "To stand on for the balance games.",
    "posable_parts": {
     "BalanceBoard_LeftFoot": "marker: middle of left pad",
     "BalanceBoard_RightFoot": "marker: middle of right pad"
    },
-   "triangles": 4700,
+   "triangles": 7144,
    "licence": "Our own model. No copied meshes, textures or logos.",
    "published_or_target_size_mm": {
     "width": 511,
     "depth": 316,
     "height": 53.2
    },
-   "glb_kilobytes": 117
+   "glb_kilobytes": 172
   },
   {
    "id": "tablet",
@@ -247,7 +242,7 @@
    "size_mm": {
     "width": 1771.0,
     "depth": 2200.0,
-    "height": 1332.9
+    "height": 1353.9
    },
    "size_source": "Made to fit the picture; 2.2 m throw is estimated",
    "use": "Shows that the picture comes from the projector.",
@@ -645,9 +640,9 @@
     "Knitter_...": "as in the knitter item",
     "Whittler_...": "as in the whittler item"
    },
-   "triangles": 168998,
+   "triangles": 183553,
    "licence": "Our own model. The wall picture is our own home screen.",
-   "glb_kilobytes": 3835
+   "glb_kilobytes": 4293
   }
  ]
 }

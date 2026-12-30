@@ -49,7 +49,7 @@ if a.frames:
     Path(a.out).mkdir(parents=True, exist_ok=True)
     first, last = map(int, a.frames.split('-'))
     sc.frame_start, sc.frame_end = first, last
-    sc.render.use_persistent_data = True
+    sc.render.use_persistent_data = False      # keeping it on can turn parts solid black (Blender 5.2, Mac GPU)
     sc.render.image_settings.quality = 95
     sc.render.filepath = str(Path(a.out).resolve()) + '/f'
     bpy.ops.render.render(animation=True, scene=sc.name)
