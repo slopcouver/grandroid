@@ -45,6 +45,10 @@ If you know, please open an issue.
 
 This is a small research project, not a product, and it makes no health claims. Changing the software on a projector can break it for good, and you do it at your own risk.
 
-No licence has been chosen yet, so please ask before reusing the text or pictures.
+## Reusing this
 
-Android is a trademark of Google LLC. Wii, Nunchuk, AirPlay, iPhone, iPad, Tailscale and Baidu are trademarks of their owners. None of them is connected to this project.
+The text and our pictures are under [Creative Commons Attribution 4.0](LICENSE) (CC BY 4.0). You can copy, change and share them, even commercially, as long as you credit **GranDroid**, link to [grandroid.ca](https://grandroid.ca) and say if you changed anything. The licence doesn't cover other companies' names and logos, such as the YouTube logo in the picture at the top.
+
+## Trademarks
+
+Android and YouTube are trademarks of Google LLC. Wii, Nunchuk, AirPlay, iPhone, iPad, Tailscale and Baidu are trademarks of their owners. None of them is connected to this project.
