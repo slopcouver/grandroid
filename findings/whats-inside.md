@@ -2,6 +2,19 @@
 
 We looked through the software on four second-hand HY300-type projectors before changing anything. All four use the Allwinner H713 chip. The builds we dated were made between November 2023 and January 2025.
 
+## Names they're sold under
+
+![The projector: a white cylinder with a round black front, held in a U-shaped stand](../pictures/projector.jpg)
+
+*Our 3D model of one.*
+
+Look for **HY300** or **HY300 Pro** in the listing. The brand in front of it changes from shop to shop:
+
+- **Magcubic** and **Transpeed**, according to [AndroidPCtv](https://androidpctv.com/firmware-hy300-pro-projector), which names the same Allwinner H713 chip.
+- **Salange**, **Sumtab**, **Lonaisci** and others, in shop listings for the HY300 Pro. We haven't looked inside those.
+
+**The name doesn't tell you what's inside.** Two with the same name can have different software, and the HY300 Ultra has a different chip. If yours has another name, [tell us](https://github.com/slopcouver/grandroid/issues/new/choose).
+
 ## The basics
 
 | | |

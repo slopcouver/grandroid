@@ -12,7 +12,7 @@ const kit=(n,fallback)=>has(`kit/${n}.webp`)?`<img src="/kit/${n}.webp" width="6
 
 const nav=[['/','Home'],['/try','Try it'],['/guide','Guide'],['/people','People'],['/research','Research']];
 const heads='<img class="b-k" src="/art/knitter-head.svg" width="268" height="232" alt=""><img class="b-w" src="/art/whittler-head.svg" width="268" height="204" alt="">';
-const small=`<p>GranDroid is a small research project, not a product. It’s an early prototype and makes no health claims. Last changed 30 December 2026. <a href="https://github.com/slopcouver/grandroid">Our findings are on GitHub</a>.</p>
+const small=`<p>GranDroid is a small research project, not a product. It’s an early prototype and makes no health claims. Last changed 30 December 2026. <a href="https://github.com/slopcouver/grandroid">Our code and findings are on GitHub</a>.</p>
 <p>The robots, icons, games and sounds are our own. Android is a trademark of Google LLC. Wii, Wii Fit, Wii Sports, Guitar Hero, Just Dance, iPad, iPhone, AirPlay, FaceTime, YouTube and Tailscale are trademarks of their owners. None of them is connected to this project.</p>`;
 export const page=({path,title,desc,body,full})=>`<!doctype html>
 <html lang="en-CA"${full?' class="full"':''}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -162,7 +162,7 @@ export const guide=()=>page({path:'/guide',title:'The guide: GranDroid OS',desc:
 <h3>What we can’t fix</h3>
 <p>The core of the system is several years old, and we can’t bring it fully up to date. So we treat these projectors as something that could be broken into one day, and keep banking, passwords and email off them.</p>
 <div class="note"><p><b>Have one of these?</b> Look through its apps for <code>com.htc.expandsdk</code> (ads), <code>com.htc.eventuploadservice</code> (tracking), <code>com.htc.storeos</code> (the store) and <code>com.htc.htcotaupdate</code> (the updater). Those are the names on ours, and other models may differ. A factory reset won’t remove them. A guest network helps keep the projector away from your other devices.</p></div>
-<div class="btns"><a class="btn" href="https://github.com/slopcouver/grandroid">All our findings, on GitHub</a></div>
+<div class="btns"><a class="btn" href="https://github.com/slopcouver/grandroid">All our code and findings, on GitHub</a></div>
 </section>
 
 <section id="built">${ic('note')}<h2>What we’ve built</h2><p>Most of this was made in about a week in December 2026, using AI coding tools. A person decided what it should do and tried it on a wall.</p>
@@ -246,7 +246,7 @@ ${q('What about people who don’t have a relative like that?',`<p>Many don’t.
 ${q('Isn’t this what an iPad is for?',`<p>For most things, yes. The iPad does calls, email and the news, and it stays. The projector does what an iPad can’t: a big picture for the whole room, and something to wave your arms at.</p>`)}
 ${q('Can someone trip on the board?',`<p>Any board on the floor can trip someone, so it should be put away after playing. Our five current games are all made to be played from a chair too. They’re games, and we make no health claims for them.</p>`)}
 ${q('Is it a bit patronizing?',`<p>We worry about that too. Big buttons and clear words suit most people, but cartoon owls might not. If the person using it finds something silly or ugly, it should go. That includes the robots.</p>`)}
-${q('Can I have one?',`<p>Not yet. It’s a prototype, not a product, and the code isn’t public. <a href="https://github.com/slopcouver/grandroid">Our findings are</a>, so you could build your own. If you’re doing something similar, the <a href="/people">people and projects</a> list is a good place to start.</p>`)}
+${q('Can I have one?',`<p>Not yet. It’s a prototype, not a product, but <a href="https://github.com/slopcouver/grandroid">all our code and findings are public</a>, so you could build your own. If you’re doing something similar, the <a href="/people">people and projects</a> list is a good place to start.</p>`)}
 </div></section>
 
 <section id="know" style="padding-bottom:0">${ic('people')}<h2>How we’ll know it’s working</h2><p>We haven’t met any of these yet.</p><ul class="ticks todo">
